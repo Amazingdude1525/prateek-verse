@@ -1,8 +1,9 @@
 import { useRef, useState, useCallback } from 'react';
 import { useGSAP } from '../hooks/useGSAP';
+import { githubProfile, resumeUrl } from '../data/projects';
 
 const SOCIALS = [
-  { label: 'GitHub', url: 'https://github.com/Amazingdude1525', icon: '⟨/⟩' },
+  { label: 'GitHub', url: githubProfile, icon: '⟨/⟩' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/prateek-das-a45215252/', icon: 'in' },
   { label: 'Email', url: 'mailto:prateekdas5255@gmail.com', icon: '@' },
 ];
@@ -15,13 +16,12 @@ interface TermLine {
 const COMMANDS: Record<string, string[]> = {
   help: ['Available commands: help, bio, clear, skills, links, game'],
   bio: [
-    'Prateek Das — Sophomore @ VIT Bhopal.',
-    'Aspiring Software Engineer & System Architect.',
-    'Passionate about low-level systems, AI, game engines, and mobile apps.',
+    'Prateek Das · Computer Science undergraduate at VIT Bhopal.',
+    'Software development across computer vision, backend systems, and interactive 3D.',
   ],
-  skills: ['C++/C • Python • Java • Unity/Unreal • DSA • Adobe Suite'],
+  skills: ['C/C++ · Python · TypeScript · React · YOLOv8 · Three.js · Kotlin · Flutter'],
   links: [
-    'GitHub  → https://github.com/Amazingdude1525',
+    `GitHub  → ${githubProfile}`,
     'LinkedIn → https://www.linkedin.com/in/prateek-das-a45215252/',
     'Email   → prateekdas5255@gmail.com',
   ],
@@ -66,9 +66,9 @@ const TerminalSection = () => {
   }, [input, history]);
 
   return (
-    <section ref={sectionRef} id="terminal" className="section-floating flex-col gap-10 py-20">
-      <h2 className="font-display text-3xl sm:text-4xl font-bold glow-text-cyan tracking-wide" data-gsap="fade-up">
-        TERMINAL
+    <section ref={sectionRef} id="terminal" className="section-floating flex-col gap-8 py-20">
+      <h2 className="portfolio-heading text-center" data-gsap="fade-up">
+        Get in touch<span>.</span>
       </h2>
 
       <div className="flex flex-wrap items-center justify-center gap-6" data-gsap="scale-in">
@@ -87,8 +87,8 @@ const TerminalSection = () => {
       </div>
 
       <div data-gsap="fade-up">
-        <a href="Prateek_Das_Resume.pdf" target="_blank" className="cyber-download-btn">
-          DOWNLOAD RESUME.PDF
+        <a href={resumeUrl} download className="portfolio-button">
+          Download résumé
         </a>
       </div>
 
@@ -114,7 +114,7 @@ const TerminalSection = () => {
               value={input}
               onChange={e => setInput(e.target.value)}
               className="flex-1 bg-transparent font-mono text-xs sm:text-sm text-foreground outline-none caret-primary"
-              autoFocus
+              aria-label="Terminal command"
               spellCheck={false}
             />
           </form>

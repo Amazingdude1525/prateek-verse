@@ -1,72 +1,42 @@
-import { useRef } from 'react';
-import { useGSAP } from '../hooks/useGSAP';
-
-const EVENTS = [
-  {
-    title: 'Hackathon Runner-Up',
-    org: 'IIIT LUCKNOW',
-    date: 'Feb 2025',
-    desc: 'AI Resume Screening System — 2nd place out of 12.',
-  },
-  {
-    title: 'VisualizeX Winner',
-    org: 'IIT BOMBAY',
-    date: 'Dec 2024',
-    desc: '1st Position in national VFX competition.',
-  },
-  {
-    title: 'Game Developer Runner-Up',
-    org: 'AMITY UNIVERSITY',
-    date: 'Oct 2024',
-    desc: '48-hour game prototype challenge.',
-  },
-  {
-    title: 'NSEP Top 10%',
-    org: 'IAPT',
-    date: 'Jan 2025',
-    desc: 'National Standard Examination in Physics.',
-  },
+const experience = [
+  { role: 'AI Intern', organization: 'Tata Motors', dates: 'May–Jul 2026', description: 'Deployed a computer vision system on a commercial vehicle assembly line in Lucknow. Fine-tuned YOLOv8 across 13 classes and achieved verification in under 1.5 seconds.' },
+  { role: 'Backend Developer', organization: 'ChemPass', dates: 'Since Jun 2026', description: 'Own backend architecture, database design, and Python integrations for an organic chemistry learning platform.' },
+  { role: 'Project Administrator', organization: 'GirlScript Summer of Code', dates: 'Since May 2026', description: 'Lead Nucleus with five or more contributors, coordinating issue triage, pull request reviews, and releases.' },
+  { role: 'Technical Co-Lead', organization: 'GDG on Campus, VIT Bhopal', dates: '2026–27', description: 'Lead technical initiatives after contributing to the Android team with Kotlin and Jetpack Compose.' },
+  { role: 'General Secretary', organization: 'iOS Club, VIT Bhopal', dates: '2026–27', description: 'Coordinate club operations and technical initiatives following development and student coordinator roles.' },
 ];
 
-const TimelineSection = () => {
-  const sectionRef = useRef<HTMLElement>(null);
+const honors = [
+  ['1st place', 'VisualizeX National VFX Competition · IIT Bombay'],
+  ['2nd place', 'AI Resume Screening Hackathon · IIIT Lucknow'],
+  ['3rd place', '48-Hour Game Development Hackathon · Amity University'],
+  ['Centre top 10%', 'NSEP 2024–25 · Qualified for InPhO'],
+];
 
-  useGSAP(sectionRef);
-
+export default function TimelineSection() {
   return (
-    <section ref={sectionRef} id="timeline" className="section-floating flex-col gap-12 py-20">
-      <h2 className="font-display text-3xl sm:text-4xl font-bold glow-text-cyan tracking-wide" data-gsap="fade-up">
-        EXPERIENCE & HONORS
-      </h2>
-
-      <div className="relative max-w-2xl w-full px-4">
-        <div className="absolute left-6 sm:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-primary/60 via-secondary/40 to-primary/10" />
-        <div className="space-y-12">
-          {EVENTS.map((event, i) => (
-            <div key={i} className="relative pl-16 sm:pl-20" data-gsap="fade-left">
-              <div className="timeline-node absolute left-[18px] sm:left-[26px] top-1" />
-              <div className="glass-panel p-5 sm:p-6 space-y-2">
-                <div className="flex flex-wrap items-center gap-2 sm:gap-4">
-                  <h3 className="font-display text-base sm:text-lg font-bold glow-text-green">
-                    {event.title}
-                  </h3>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {event.date}
-                  </span>
-                </div>
-                <p className="font-display text-xs sm:text-sm text-primary/70 tracking-wider uppercase">
-                  {event.org}
-                </p>
-                <p className="font-body text-sm text-foreground/70">
-                  {event.desc}
-                </p>
+    <section id="timeline" className="portfolio-section portfolio-shell" aria-labelledby="timeline-title">
+      <h2 id="timeline-title" className="portfolio-heading">Experience &amp; honors<span>.</span></h2>
+      <div className="portfolio-experience">
+        <ol className="experience-roles">
+          {experience.map(({ role, organization, dates, description }) => (
+            <li key={organization}>
+              <p className="portfolio-kicker">{dates}</p>
+              <div>
+                <h3>{role}</h3>
+                <p className="experience-org">{organization}</p>
+                <p className="experience-description">{description}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
+        <aside className="experience-honors" aria-label="Honors">
+          <h3>Honors</h3>
+          <ul>
+            {honors.map(([rank, event]) => <li key={event}><strong>{rank}</strong><span>{event}</span></li>)}
+          </ul>
+        </aside>
       </div>
     </section>
   );
-};
-
-export default TimelineSection;
+}

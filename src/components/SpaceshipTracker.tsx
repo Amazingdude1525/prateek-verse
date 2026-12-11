@@ -30,7 +30,7 @@ const SpaceshipTracker = () => {
   return (
     <div
       ref={containerRef}
-      className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-[100] h-[50vh] w-8 flex flex-col items-center cursor-pointer group"
+      className="fixed right-6 top-1/2 -translate-y-1/2 z-[100] h-[50vh] w-8 hidden 2xl:flex flex-col items-center cursor-pointer group"
       onClick={handleClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}

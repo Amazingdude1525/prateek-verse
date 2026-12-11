@@ -1,10 +1,11 @@
 import { useEffect, useState, useCallback } from 'react';
+import { githubProfile, resumeUrl } from '../data/projects';
 
 const ITEMS = [
   { label: 'Email', icon: '✉', url: 'mailto:prateekdas5255@gmail.com' },
-  { label: 'GitHub', icon: '⟨/⟩', url: 'https://github.com/Amazingdude1525' },
+  { label: 'GitHub', icon: '⟨/⟩', url: githubProfile },
   { label: 'LinkedIn', icon: 'in', url: 'https://www.linkedin.com/in/prateek-das-a45215252/' },
-  { label: 'Resume', icon: '📄', url: 'Prateek_Das_Resume.pdf' },
+  { label: 'Resume', icon: '📄', url: resumeUrl },
 ];
 
 const RadialMenu = () => {
@@ -12,6 +13,7 @@ const RadialMenu = () => {
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
   const handleContext = useCallback((e: MouseEvent) => {
+    if (e.target instanceof Element && e.target.closest('a, button, input, summary, textarea')) return;
     e.preventDefault();
     setPos({ x: e.clientX, y: e.clientY });
     setVisible(true);

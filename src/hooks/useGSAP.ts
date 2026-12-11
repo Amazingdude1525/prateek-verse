@@ -6,7 +6,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const useGSAP = (ref: RefObject<HTMLElement | null>) => {
   useEffect(() => {
-    if (!ref.current) return;
+    if (!ref.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const elements = ref.current.querySelectorAll('[data-gsap]');
     const tweens: gsap.core.Tween[] = [];
@@ -49,8 +49,10 @@ export const useGSAP = (ref: RefObject<HTMLElement | null>) => {
     ScrollTrigger.refresh();
 
     return () => {
-      tweens.forEach(t => t.kill());
-      ScrollTrigger.getAll().forEach(t => t.kill());
+      tweens.forEach(tween => {
+        tween.scrollTrigger?.kill();
+        tween.revert();
+      });
     };
   }, [ref]);
 };

@@ -8,13 +8,24 @@ const CustomCursor = () => {
     const cursor = cursorRef.current;
     const trail = trailRef.current;
     if (!cursor || !trail) return;
+    if (!window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
 
     let mx = 0, my = 0;
     let tx = 0, ty = 0;
+    let frame: number;
+    let moved = false;
 
     const onMove = (e: MouseEvent) => {
       mx = e.clientX;
       my = e.clientY;
+      if (!moved) {
+        tx = mx;
+        ty = my;
+        moved = true;
+      }
+      const onControl = e.target instanceof Element && e.target.closest('a, button, input, summary, textarea');
+      cursor.style.opacity = onControl ? '0' : '.5';
+      trail.style.opacity = onControl ? '0' : '.55';
       cursor.style.left = `${mx}px`;
       cursor.style.top = `${my}px`;
     };
@@ -24,15 +35,15 @@ const CustomCursor = () => {
       ty += (my - ty) * 0.15;
       trail.style.left = `${tx}px`;
       trail.style.top = `${ty}px`;
-      requestAnimationFrame(animate);
+      frame = requestAnimationFrame(animate);
     };
 
     document.addEventListener('mousemove', onMove);
-    const id = requestAnimationFrame(animate);
+    frame = requestAnimationFrame(animate);
 
     return () => {
       document.removeEventListener('mousemove', onMove);
-      cancelAnimationFrame(id);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
@@ -40,7 +51,8 @@ const CustomCursor = () => {
     <>
       <div
         ref={cursorRef}
-        className="pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-1/2"
+        aria-hidden="true"
+        className="pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-1/2 opacity-0"
         style={{ willChange: 'left, top' }}
       >
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[0.5px] w-6 h-[1px] bg-primary" style={{ boxShadow: 'var(--glow-cyan)' }} />
@@ -49,7 +61,8 @@ const CustomCursor = () => {
       </div>
       <div
         ref={trailRef}
-        className="pointer-events-none fixed z-[9998] -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-primary/40"
+        aria-hidden="true"
+        className="pointer-events-none fixed z-[9998] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full border border-primary/40 opacity-0"
         style={{ willChange: 'left, top', boxShadow: '0 0 12px hsl(180 100% 50% / 0.2)' }}
       />
     </>
