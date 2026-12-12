@@ -72,3 +72,7 @@ export default defineConfig([
 ])
 ```
  
+
+## Portfolio terminal
+
+The terminal answers from the published portfolio in `src/data/profile.json`. The profile mode works in the browser without an account or a model. To enable the additional NVIDIA option, set `NVIDIA_API_KEY` and `NVIDIA_MODEL` in the Vercel project environment and redeploy. Use the exact model ID provided for an available hosted chat endpoint in the NVIDIA account. The function calls NVIDIA’s chat completions API server-side. Billing, evaluation access and quotas depend on the selected endpoint and account.

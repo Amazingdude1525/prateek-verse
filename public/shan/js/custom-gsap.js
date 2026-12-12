@@ -50,8 +50,8 @@
       nullTargetWarn: false,
     });
     let smoother = ScrollSmoother.create({
-      smoothTouch: 0.2,
-      smooth: 4,
+      smoothTouch: 0,
+      smooth: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.7,
       effects: true,
       normalizeScroll: false,
       ignoreMobileResize: true,

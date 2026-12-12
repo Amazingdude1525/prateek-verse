@@ -202,6 +202,8 @@
 <li><a href="#experience">Experience</a></li>
 <li><a href="#projects">Projects</a></li>
 <li><a href="#honors">Honors</a></li>
+<li><a href="#recommendations">Recommendations</a></li>
+<li><a href="#terminal">Ask Prateek’s terminal</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
               </nav>
@@ -242,7 +244,8 @@
             <div class="row">
               <div class="col-xl-12">
                 <div class="banner-three-wrapper position-relative z-1">
-                  <div class="banner-three-man position-absolute start-50 translate-middle-x">
+                  <div class="meteor-field" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <div class="banner-three-man photo-frame position-absolute start-50 translate-middle-x">
                     <img src="/portraits/prateek.webp" alt="Prateek Das">
                   </div>
                   <h1 class="banner-three-title text-black tw-mb-30">
@@ -317,15 +320,16 @@
               </div>
               <div class="row">
                 <div class="col-xl-6">
-                  <div class="about-three-thumb w-100 tw-clip-anim tw-rounded-lg" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-                    <img class="tw-anim-img w-100 tw-rounded-lg" data-animate="true" src="/portraits/outdoors.webp" alt="Prateek Das outdoors">
-                  </div>
+                  <figure class="kart-feature photo-frame">
+                    <div class="track-rings" aria-hidden="true"></div>
+                    <img src="/portraits/kart.webp" alt="Prateek seated in go-kart number 02" loading="lazy">
+                    <figcaption>Where precision<br><em>meets pace.</em></figcaption>
+                  </figure>
                 </div>
                 <div class="col-xl-6">
                   <div class="about-three-right" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
                     <div>
                       <p class="tw-text-xl tw-mb-10">I’m Prateek Das, a B.Tech student in Computer Science and Engineering at VIT Bhopal. My interests span computer vision, backend architecture, and interactive graphics.</p>
-                      <p class="tw-text-xl tw-mb-10">By the time I was in Class 3, while others were learning to type, I was already experimenting with VFX pipelines using Photoshop and Premiere Pro.</p>
                       <p class="tw-text-xl tw-mb-10">At Tata Motors I deployed a vision system on a commercial vehicle assembly line. Today I build chemistry learning tools at ChemPass and help contributors develop the Nucleus virtual lab.</p>
                     </div>
                     <div class="about-three-counter d-inline-block">
@@ -417,6 +421,10 @@
                         </div>
                       </div>
                       <div class="service-three-thumb"><p class="role-detail">Deployed YOLOv8 inspection on Trim Line 2. Verification took under 1.5 seconds across 13 vehicle assembly classes.</p>
+                        <details class="role-more">
+                          <summary><span class="when-closed">Read more</span><span class="when-open">Read less</span></summary>
+                          <p>I fine-tuned YOLOv8s to 91.3% mAP@50 and 89.7% precision. I connected RTSP and USB cameras, benchmarked inference on NVIDIA Jetson, and built a barcode-scanning client that logged each inspection result.</p>
+                        </details>
 </div>
                     </div>
                   </div>
@@ -446,6 +454,10 @@
                         </div>
                       </div>
                       <div class="service-three-thumb"><p class="role-detail">Own database design, backend architecture, and Python integrations for an organic chemistry learning platform.</p>
+                        <details class="role-more">
+                          <summary><span class="when-closed">Read more</span><span class="when-open">Read less</span></summary>
+                          <p>I work with scientific data in Python and design the underlying database so organic chemistry content can become interactive lessons. ChemPass is a US-based education technology startup.</p>
+                        </details>
 </div>
                     </div>
                   </div>
@@ -475,6 +487,10 @@
                         </div>
                       </div>
                       <div class="service-three-thumb"><p class="role-detail">Lead Nucleus with five or more contributors, reviewing pull requests and coordinating issues and releases.</p>
+                        <details class="role-more">
+                          <summary><span class="when-closed">Read more</span><span class="when-open">Read less</span></summary>
+                          <p>I coordinate work across the develop, staging, and main branches. Contributors take a change from an issue through review and release on a browser-based 3D chemistry lab.</p>
+                        </details>
 </div>
                     </div>
                   </div>
@@ -504,6 +520,10 @@
                         </div>
                       </div>
                       <div class="service-three-thumb"><p class="role-detail">Lead technical initiatives after developing Kotlin and Jetpack Compose apps on the Android team.</p>
+                        <details class="role-more">
+                          <summary><span class="when-closed">Read more</span><span class="when-open">Read less</span></summary>
+                          <p>I joined the Android development team in December 2025, building Kotlin and Jetpack Compose apps and reviewing code. As technical co-lead, my work now spans multiple development teams.</p>
+                        </details>
 </div>
                     </div>
                   </div>
@@ -533,6 +553,10 @@
                         </div>
                       </div>
                       <div class="service-three-thumb"><p class="role-detail">Coordinate club operations and technical initiatives after contributing as a developer and student coordinator.</p>
+                        <details class="role-more">
+                          <summary><span class="when-closed">Read more</span><span class="when-open">Read less</span></summary>
+                          <p>I joined in May 2026 and worked with Flutter and SwiftUI as a developer and student coordinator before becoming general secretary.</p>
+                        </details>
 </div>
                     </div>
                   </div>
@@ -558,7 +582,7 @@
                     <option value="sector-game">Creative coding</option>
                   </select>
                 </div>
-                <div class="portfolio-three-wrapper d-flex justify-content-between flex-wrap align-items-start position-relative z-1">
+                <div class="portfolio-three-wrapper project-grid position-relative z-1">
                   <div data-category="sector-ai" class="portfolio-three-item tw-rounded-lg tw-mb-705 portfolio-wrapper">
                     <div class="portfolio-three-wrap d-flex justify-content-between flex-wrap row-gap-2">
                       <div class="tw-mb-6">
@@ -693,7 +717,8 @@
 </div>
                         <div class="portfolio-three-list portfolio-list">
                           <ul class="d-flex tw-gap-205 flex-wrap">
-                            <li><a href="https://github.com/Amazingdude1525/Cipher">Source</a></li>
+                            <li><button type="button" class="preview-open" data-app="cipher">Explore screens</button></li>
+<li><a href="https://github.com/Amazingdude1525/Cipher">Source</a></li>
 <li><a href="https://github.com/Amazingdude1525/Cipher/blob/main/Cipher_Release.apk">Android APK</a></li>
 </ul>
                         </div>
@@ -703,7 +728,7 @@
                       </div>
                     </div>
                     <div class="portfolio-thumb not-hide-cursor fw-bold mb-0 tw-rounded-lg" data-cursor="View">
-                      <a class="mobile-pair" href="https://github.com/Amazingdude1525/Cipher/blob/main/Cipher_Release.apk" aria-label="Open Cipher"><img src="/projects/cipher.webp" alt="Cipher home screen showing scan and generate shortcuts"><img src="/projects/cipher-scanner.webp" alt="Cipher QR scanning screen"></a>
+                      <a class="mobile-pair" href="https://github.com/Amazingdude1525/Cipher/blob/main/Cipher_Release.apk" data-app="cipher" aria-label="Explore Cipher screens"><img src="/projects/cipher.webp" alt="Cipher home screen showing scan and generate shortcuts"><img src="/projects/cipher-scanner.webp" alt="Cipher QR scanning screen"></a>
                     </div>
                   </div>
                   <div data-category="sector-android" class="portfolio-three-item tw-rounded-lg tw-mb-705 portfolio-wrapper">
@@ -717,7 +742,8 @@
 </div>
                         <div class="portfolio-three-list portfolio-list">
                           <ul class="d-flex tw-gap-205 flex-wrap">
-                            <li><a href="https://github.com/Amazingdude1525/Muro">Source</a></li>
+                            <li><button type="button" class="preview-open" data-app="muro">Explore screens</button></li>
+<li><a href="https://github.com/Amazingdude1525/Muro">Source</a></li>
 </ul>
                         </div>
                       </div>
@@ -726,7 +752,7 @@
                       </div>
                     </div>
                     <div class="portfolio-thumb not-hide-cursor fw-bold mb-0 tw-rounded-lg" data-cursor="View">
-                      <a class="mobile-pair" href="https://github.com/Amazingdude1525/Muro" aria-label="Open Muro"><img src="/projects/muro.webp" alt="Muro Android feed with fact cards"><img src="/projects/muro-nexus.webp" alt="Muro Nexus screen"></a>
+                      <a class="mobile-pair" href="https://github.com/Amazingdude1525/Muro" data-app="muro" aria-label="Explore Muro screens"><img src="/projects/muro.webp" alt="Muro Android feed with fact cards"><img src="/projects/muro-nexus.webp" alt="Muro Nexus screen"></a>
                     </div>
                   </div>
                   <div data-category="sector-android" class="portfolio-three-item tw-rounded-lg tw-mb-705 portfolio-wrapper">
@@ -740,7 +766,8 @@
 </div>
                         <div class="portfolio-three-list portfolio-list">
                           <ul class="d-flex tw-gap-205 flex-wrap">
-                            <li><a href="https://github.com/Amazingdude1525/HiveKey">Source</a></li>
+                            <li><button type="button" class="preview-open" data-app="hivekey">Explore screens</button></li>
+<li><a href="https://github.com/Amazingdude1525/HiveKey">Source</a></li>
 </ul>
                         </div>
                       </div>
@@ -749,7 +776,7 @@
                       </div>
                     </div>
                     <div class="portfolio-thumb not-hide-cursor fw-bold mb-0 tw-rounded-lg" data-cursor="View">
-                      <a class="mobile-pair" href="https://github.com/Amazingdude1525/HiveKey" aria-label="Open HiveKey"><img src="/projects/hivekey.webp" alt="HiveKey user dashboard"><img src="/projects/hivekey-admin.webp" alt="HiveKey admin dashboard"></a>
+                      <a class="mobile-pair" href="https://github.com/Amazingdude1525/HiveKey" data-app="hivekey" aria-label="Explore HiveKey screens"><img src="/projects/hivekey.webp" alt="HiveKey user dashboard"><img src="/projects/hivekey-admin.webp" alt="HiveKey admin dashboard"></a>
                     </div>
                   </div>
                   <div data-category="sector-game" class="portfolio-three-item tw-rounded-lg tw-mb-705 portfolio-wrapper">
@@ -931,7 +958,7 @@
                       <!-- item 2 -->
                       <div class="testimonial-three-wrapper d-flex align-items-center tw-gap-9 tw-rounded-lg tw-mb-705 swiper-slide" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
                         <div class="testimonial-three-thumb position-relative z-1">
-                          <img class="w-100 h-100 tw-rounded-lg" src="/portraits/kart.webp" alt="Away from the keyboard">
+                          <img class="w-100 h-100 tw-rounded-lg" src="/portraits/prateek.webp" alt="Prateek Das">
                           </div>
                         <div class="testimonial-three-content w-100">
                           <div class="tw-mb-15">
@@ -950,75 +977,58 @@
             </div>
           </div>
         </section>
-        <section class="brand-three-area brand-two-area pb-120 @@brandipClass">
-          <div class="container tw-container-1800-px">
-            <div class="row">
-              <div class="col-xl-12">
-                <div class="text-center tw-mb-15">
-                  <h2 class="brand-three-title tw-text-xl tw-char-animation">Tools I work with</h2>
-                </div>
+        <section id="recommendations" class="letters-section" aria-labelledby="letters-title">
+            <div class="section-shell">
+              <h2 id="letters-title">Recommendations</h2>
+              <div class="letters-grid">
+                <article><header><span>ChemPass</span><time datetime="2026-08-30">30 Aug 2026</time></header>
+                  <blockquote>“He translated complex educational concepts and intricate organic chemistry data into a seamless, high-performance digital environment.”</blockquote>
+                  <p><strong>Renee E. Reardon</strong><br>Founder and CEO, ChemPass</p>
+                  <a href="/letters/chempass.pdf" target="_blank" rel="noopener">Read the letter <span aria-hidden="true">↗</span></a>
+                </article>
+                <article><header><span>GDG on Campus</span><time datetime="2026-05-21">21 May 2026</time></header>
+                  <blockquote>“His technical contributions were central to optimizing the app’s performance and ensuring high reliability under heavy usage.”</blockquote>
+                  <p><strong>Anubhavi Jaiswal</strong><br>Head, Google Developer Groups, VIT Bhopal</p>
+                  <a href="/letters/gdg-vit-bhopal.jpg" target="_blank" rel="noopener">Read the letter <span aria-hidden="true">↗</span></a>
+                </article>
               </div>
             </div>
-            <div class="row gx-2">
-              <div class="col-xl-2 col-lg-6 col-md-6">
-                <div class="brand-item brand-three-item position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-                  <span class="brand-active-media">Python</span>
-                  <span class="brand-hover-media">Python</span>
-                </div>
+          </section>
+          <section class="tools-section" aria-labelledby="tools-title">
+            <div class="section-shell">
+              <h2 id="tools-title">Tools I work with</h2>
+              <div class="tool-board">
+                <button type="button" class="tool-key" aria-pressed="true" aria-controls="tool-use" data-use="Vision pipelines at Tata Motors and chemistry integrations at ChemPass."><i class="ph ph-code" aria-hidden="true"></i><span>Python</span></button>
+                <button type="button" class="tool-key" aria-pressed="false" aria-controls="tool-use" data-use="The application logic behind Nucleus and HiveKey."><i class="ph ph-brackets-curly" aria-hidden="true"></i><span>TypeScript</span></button>
+                <button type="button" class="tool-key" aria-pressed="false" aria-controls="tool-use" data-use="Interactive molecules in Nucleus and shapes in Particle Universe."><i class="ph ph-cube" aria-hidden="true"></i><span>Three.js</span></button>
+                <button type="button" class="tool-key" aria-pressed="false" aria-controls="tool-use" data-use="Camera frames and barcode scanning on the assembly line."><i class="ph ph-aperture" aria-hidden="true"></i><span>OpenCV</span></button>
+                <button type="button" class="tool-key" aria-pressed="false" aria-controls="tool-use" data-use="The scan history and QR tools in Cipher."><i class="ph ph-device-mobile" aria-hidden="true"></i><span>Flutter</span></button>
+                <button type="button" class="tool-key" aria-pressed="false" aria-controls="tool-use" data-use="Structured interview data in IntelliMock."><i class="ph ph-database" aria-hidden="true"></i><span>PostgreSQL</span></button>
+                <button type="button" class="tool-key" aria-pressed="false" aria-controls="tool-use" data-use="The native Android feed and screens in Muro."><i class="ph ph-android-logo" aria-hidden="true"></i><span>Kotlin</span></button>
+                <button type="button" class="tool-key" aria-pressed="false" aria-controls="tool-use" data-use="Interfaces for Nucleus and IntelliMock."><i class="ph ph-atom" aria-hidden="true"></i><span>React</span></button>
               </div>
-              <div class="col-xl-2 col-lg-6 col-md-6">
-                <div class="brand-item brand-three-item position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
-                  <span class="brand-active-media">TypeScript</span>
-                  <span class="brand-hover-media">TypeScript</span>
-                </div>
-              </div>
-              <div class="col-xl-2 col-lg-6 col-md-6"></div>
-              <div class="col-xl-2 col-lg-6 col-md-6">
-                <div class="brand-item brand-three-item position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-                  <span class="brand-active-media">Three.js</span>
-                  <span class="brand-hover-media">Three.js</span>
-                </div>
-              </div>
-              <div class="col-xl-2 col-lg-6 col-md-6"></div>
-              <div class="col-xl-2 col-lg-6 col-md-6">
-                <div class="brand-item brand-three-item position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
-                  <span class="brand-active-media">OpenCV</span>
-                  <span class="brand-hover-media">OpenCV</span>
-                </div>
-              </div>
+              <p id="tool-use" aria-live="polite"><strong>Python</strong> — Vision pipelines at Tata Motors and chemistry integrations at ChemPass.</p>
             </div>
-            <div class="row gx-2">
-              <div class="col-xl-2 col-lg-6 col-md-6"></div>
-              <div class="col-xl-2 col-lg-6 col-md-6">
-                <div class="brand-item brand-three-item position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-                  <span class="brand-active-media">Flutter</span>
-                  <span class="brand-hover-media">Flutter</span>
-                </div>
-              </div>
-              <div class="col-xl-2 col-lg-6 col-md-6">
-                <div class="brand-item brand-three-item position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
-                  <span class="brand-active-media">PostgreSQL</span>
-                  <span class="brand-hover-media">PostgreSQL</span>
-                </div>
-              </div>
-              <div class="col-xl-2 col-lg-6 col-md-6"></div>
-              <div class="col-xl-2 col-lg-6 col-md-6">
-                <div class="brand-item brand-three-item position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-                  <span class="brand-active-media">Kotlin</span>
-                  <span class="brand-hover-media">Kotlin</span>
-                </div>
-              </div>
-              <div class="col-xl-2 col-lg-6 col-md-6">
-                <div class="brand-item brand-three-item position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
-                  <span class="brand-active-media">React</span>
-                  <span class="brand-hover-media">React</span>
-                </div>
-              </div>
+          </section>
+          <section class="origin-section" aria-labelledby="origin-title">
+            <div class="origin-layout">
+              <figure class="origin-photo photo-frame"><img src="/portraits/outdoors.webp" alt="Prateek outdoors in the afternoon light" loading="lazy"></figure>
+              <div><h2 id="origin-title">Where it started</h2><p>By the time I was in Class 3, while others were learning to type, I was already experimenting with VFX pipelines using Photoshop and Premiere Pro.</p></div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section class="footer-three-area pt-120 tw-pb-10 position-relative z-1" id="contact">
+        <section id="terminal" class="terminal-section" aria-labelledby="terminal-title">
+            <div class="section-shell">
+              <h2 id="terminal-title">Ask about Prateek</h2>
+              <div class="terminal-panel">
+                <div class="terminal-bar"><span>prateek.verse / terminal</span><select id="answer-mode" aria-label="Answer source"><option value="profile">Portfolio answers</option></select></div>
+                <div class="terminal-log" role="log" aria-live="polite" aria-relevant="additions"><p>What would you like to know about my work?</p></div>
+                <div class="terminal-prompts"><button type="button">What did you build at Tata Motors?</button><button type="button">Which apps can I try?</button><button type="button">Who recommends you?</button></div>
+                <form class="terminal-input"><span aria-hidden="true">❯</span><input aria-label="Ask a portfolio question" placeholder="Ask a question…" maxlength="450" required autocomplete="off"><button type="submit">Ask <span aria-hidden="true">↵</span></button></form>
+              </div>
+            </div>
+          </section>
+          <section class="footer-three-area pt-120 tw-pb-10 position-relative z-1" id="contact">
           <div class="container tw-container-1800-px">
             <div class="row justify-content-between pb-120">
               <div class="col-xl-5 col-lg-6">
@@ -1143,6 +1153,12 @@
       </div>
     </div>
     <!-- Jquery js -->
+    <dialog id="phone-viewer" aria-labelledby="phone-title">
+      <div class="phone-dialog-head"><h2 id="phone-title"></h2><button type="button" class="phone-close" aria-label="Close app preview">✕</button></div>
+      <figure class="phone-figure"><div class="device-frame"><img id="phone-image" alt=""></div>
+        <figcaption aria-live="polite" id="screen-caption"></figcaption></figure>
+      <div class="phone-controls"><button type="button" data-step="-1" aria-label="Previous screen">←</button><span id="screen-count"></span><button type="button" data-step="1" aria-label="Next screen">→</button></div>
+    </dialog>
     <script src="/shan/js/jquery-3.7.1.min.js"></script>
     <!-- phosphor Js -->
 
@@ -1180,6 +1196,7 @@
     <script src="/shan/js/main.js"></script>
     <!-- cursor js -->
     <script src="/shan/js/tw-cursor.js"></script>
+  <script type="module" src="/src/portfolio-explorer.ts"></script>
   <script type="module" src="/src/portfolio-controls.ts"></script>
 </body>
 </html>

@@ -55,10 +55,56 @@ document.addEventListener('click', event => {
 window.addEventListener('popstate', () => visitSection(location.hash || '#hero', false));
 window.addEventListener('load', () => { if (location.hash) visitSection(location.hash, false); });
 
+document.querySelectorAll('.role-more').forEach(details => {
+  details.addEventListener('toggle', () => motion.ScrollTrigger?.refresh());
+});
+
+const keys = document.querySelectorAll<HTMLButtonElement>('.tool-key');
+const toolUse = document.getElementById('tool-use')!;
+keys.forEach(key => key.addEventListener('click', () => {
+  keys.forEach(other => other.setAttribute('aria-pressed', String(other === key)));
+  const name = document.createElement('strong');
+  name.textContent = key.textContent?.trim() ?? '';
+  toolUse.replaceChildren(name, ' — ' + key.dataset.use);
+}));
+
+// Reflect only the pixels inside the preview, keeping one accessible project link.
+document.querySelectorAll<HTMLElement>('.portfolio-thumb').forEach(thumb => {
+  const link = thumb.querySelector('a');
+  if (!link) return;
+  const mirror = document.createElement('div');
+  mirror.className = 'project-reflection';
+  mirror.setAttribute('aria-hidden', 'true');
+  mirror.inert = true;
+  const content = document.createElement('div');
+  content.className = link.classList.contains('mobile-pair') ? 'mirror-media mobile-pair' : 'mirror-media';
+  content.append(...Array.from(link.children, child => child.cloneNode(true)));
+  mirror.append(content);
+  thumb.append(mirror);
+});
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const cards = document.querySelectorAll<HTMLElement>('.project-grid .portfolio-three-item');
+const reveal = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting) continue;
+    reveal.unobserve(target);
+    if (!reducedMotion.matches) {
+      target.animate([
+        { opacity: 0, transform: 'translateY(34px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration: 620, easing: 'cubic-bezier(.18,.7,.25,1)' });
+    }
+  }
+}, {threshold: 0.07});
+cards.forEach(card => reveal.observe(card));
+
 document.querySelector<HTMLSelectElement>('#work-filter')?.addEventListener('change', event => {
   const category = (event.target as HTMLSelectElement).value;
-  document.querySelectorAll<HTMLElement>('.portfolio-three-item').forEach(card => {
+  cards.forEach(card => {
     card.hidden = category !== 'all' && card.dataset.category !== category;
+    reveal.unobserve(card);
+    if (!card.hidden) reveal.observe(card);
   });
   motion.ScrollTrigger?.refresh();
 });
