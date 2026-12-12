@@ -90,14 +90,16 @@ const reveal = new IntersectionObserver(entries => {
     if (!isIntersecting) continue;
     reveal.unobserve(target);
     if (!reducedMotion.matches) {
+      const delay = Number((target as HTMLElement).dataset.revealDelay ?? 0);
       target.animate([
         { opacity: 0, transform: 'translateY(34px)' },
         { opacity: 1, transform: 'translateY(0)' }
-      ], { duration: 620, easing: 'cubic-bezier(.18,.7,.25,1)' });
+      ], { duration: 620, delay, fill: 'backwards', easing: 'cubic-bezier(.18,.7,.25,1)' });
     }
   }
 }, {threshold: 0.07});
 cards.forEach(card => reveal.observe(card));
+document.querySelectorAll('[data-reveal]').forEach(section => reveal.observe(section));
 
 document.querySelector<HTMLSelectElement>('#work-filter')?.addEventListener('change', event => {
   const category = (event.target as HTMLSelectElement).value;

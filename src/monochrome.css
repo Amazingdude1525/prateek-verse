@@ -212,3 +212,26 @@ img, .hover__reveal-bg, .astro { filter: grayscale(1); }
 .about-three-right .about-three-counter .tw-btn-circle-icon {font-size:24px;line-height:1.2;}
 .about-three-right .about-three-counter .tw-btn-circle span.text-heading {font-size:17px;}
 .tw-main-menu-mobile nav > ul > li > a {font-size:clamp(24px,4.5vh,52px);}
+
+.origin-photo {aspect-ratio:1414/2000;}
+.origin-photo img {object-fit:contain;}
+/* An ink rule follows the award text while the ranking stays in place. */
+#honors .feature-three-single,.letters-grid article {position:relative;}
+#honors .feature-three-single::after,.letters-grid article::after {
+  content:"";position:absolute;inset:auto 0 0;height:1px;background:currentColor;
+  pointer-events:none;transform:scaleX(0);transform-origin:left;transition:transform .42s ease;
+}
+#honors .feature-three-single {color:#ddd;}
+#honors .feature-three-single:hover::after,.letters-grid article:is(:hover,:focus-within)::after {transform:scaleX(1);}
+.letters-grid article {border-radius:3px 3px 0 0;}
+.letters-grid article::before {
+  content:"";position:absolute;top:0;right:0;width:20px;height:20px;
+  background:linear-gradient(45deg,var(--edge) 48%,var(--paper) 51%);
+  transform-origin:top right;transition:transform .3s;
+}
+.letters-grid article:is(:hover,:focus-within)::before {transform:scale(1.35);}
+.letters-grid a span {display:inline-block;transition:transform .25s;}
+.letters-grid a:is(:hover,:focus-visible) span {transform:translate(3px,-3px);}
+@media (prefers-reduced-motion:reduce) {
+  #honors .feature-three-single::after,.letters-grid article::before,.letters-grid article::after,.letters-grid a span {transition:none;}
+}
