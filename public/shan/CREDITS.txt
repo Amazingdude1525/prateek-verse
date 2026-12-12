@@ -1,0 +1,4 @@
+Portfolio layout and animation integration adapted from Shan Portfolio by shajith23.
+https://github.com/shajith23/shan-portfolio/tree/375363d
+The original Unifex theme stylesheet credits rox_themes.
+Original third-party library notices are retained in the distributed assets.

@@ -1,0 +1,72 @@
+type MotionWindow = Window & {
+  ScrollSmoother?: { get(): { scrollTo(target: Element, smooth: boolean, position: string): void } | undefined };
+  ScrollTrigger?: { refresh(): void };
+};
+
+const motion = window as MotionWindow;
+const themeButton = document.querySelector<HTMLButtonElement>('.theme-switch')!;
+function updateThemeLabel() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  themeButton.textContent = dark ? 'Light mode' : 'Dark mode';
+  themeButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+}
+updateThemeLabel();
+themeButton.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('portfolio-theme', theme); } catch { /* Storage is optional. */ }
+  updateThemeLabel();
+});
+
+const menu = document.querySelector<HTMLElement>('.tw-offcanvas-2-area')!;
+const menuButton = document.querySelector<HTMLButtonElement>('.tw-offcanvas-open-btn')!;
+const closeButton = menu.querySelector<HTMLButtonElement>('.tw-offcanvas-2-close-btn')!;
+function syncMenu() {
+  const open = menu.classList.contains('opened');
+  menu.inert = !open;
+  menuButton.setAttribute('aria-expanded', String(open));
+  if (open) menu.querySelector<HTMLElement>('a')?.focus({preventScroll:true});
+}
+new MutationObserver(syncMenu).observe(menu, {attributes:true, attributeFilter:['class']});
+syncMenu();
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('opened')) {
+    closeButton.click();
+    menuButton.focus();
+  }
+});
+
+function visitSection(hash: string, smooth: boolean) {
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  const smoother = motion.ScrollSmoother?.get();
+  if (smoother) smoother.scrollTo(target, smooth, 'top 70px');
+  else target.scrollIntoView({behavior:smooth ? 'smooth' : 'instant'});
+}
+document.addEventListener('click', event => {
+  if (!(event.target instanceof Element)) return;
+  const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+  if (!anchor?.hash || !document.getElementById(anchor.hash.slice(1))) return;
+  event.preventDefault();
+  if (menu.classList.contains('opened')) closeButton.click();
+  if (location.hash !== anchor.hash) history.pushState(null, '', anchor.hash);
+  visitSection(anchor.hash, !matchMedia('(prefers-reduced-motion: reduce)').matches);
+});
+window.addEventListener('popstate', () => visitSection(location.hash || '#hero', false));
+window.addEventListener('load', () => { if (location.hash) visitSection(location.hash, false); });
+
+document.querySelector<HTMLSelectElement>('#work-filter')?.addEventListener('change', event => {
+  const category = (event.target as HTMLSelectElement).value;
+  document.querySelectorAll<HTMLElement>('.portfolio-three-item').forEach(card => {
+    card.hidden = category !== 'all' && card.dataset.category !== category;
+  });
+  motion.ScrollTrigger?.refresh();
+});
+
+document.querySelector<HTMLFormElement>('.footer-three-form form')?.addEventListener('submit', event => {
+  event.preventDefault();
+  const fields = new FormData(event.currentTarget as HTMLFormElement);
+  const subject = encodeURIComponent('Portfolio enquiry from ' + fields.get('Name'));
+  const body = encodeURIComponent(fields.get('Message') + '\n\n' + fields.get('Name') + '\n' + fields.get('Email'));
+  location.href = 'mailto:prateekdas5255@gmail.com?subject=' + subject + '&body=' + body;
+});
