@@ -111,13 +111,9 @@ img, .hover__reveal-bg, .astro { filter: grayscale(1); }
 .track-rings::before,.track-rings::after {content:"";position:absolute;inset:8%;border:1px solid #ffffff26;border-radius:inherit;}
 .track-rings::after {inset:17%;}
 .kart-feature::before {content:"";position:absolute;left:6%;bottom:8%;width:45px;height:12px;background:repeating-conic-gradient(#eee 0 25%,transparent 0 50%) 0 0/12px 12px;opacity:.65;}
-.origin-section,.tools-section {background:var(--paper);color:var(--ink);padding:clamp(48px,7vw,104px) 20px;}
-.origin-layout,.section-shell {max-width:1120px;margin:auto;}
-.origin-layout {display:grid;grid-template-columns:minmax(170px,280px) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,104px);border-top:1px solid var(--edge);padding-top:clamp(32px,4vw,68px);}
-.origin-photo {margin:0;overflow:hidden;aspect-ratio:4/5;border-radius:8px;}
-.origin-photo img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 44%;}
-.origin-layout h2,.tools-section h2 {font:650 clamp(35px,5vw,74px)/1.02 var(--heading-font);color:var(--ink);margin:0 0 24px;}
-.origin-layout p {max-width:34ch;font-size:clamp(19px,2vw,30px);line-height:1.45;color:var(--ink);}
+.tools-section {background:var(--paper);color:var(--ink);padding:clamp(48px,7vw,104px) 20px;}
+.section-shell {max-width:1120px;margin:auto;}
+.tools-section h2 {font:650 clamp(35px,5vw,74px)/1.02 var(--heading-font);color:var(--ink);margin:0 0 24px;}
 .meteor-field {position:absolute;inset:0;pointer-events:none;overflow:hidden;}
 .meteor-field i {position:absolute;left:25%;top:5%;height:1px;width:75px;opacity:0;background:linear-gradient(90deg,transparent,currentColor);animation:meteor-drop 10s linear infinite;}
 .meteor-field i:nth-child(2) {left:72%;top:26%;animation-delay:3.3s;}
@@ -163,9 +159,6 @@ img, .hover__reveal-bg, .astro { filter: grayscale(1); }
 @media (max-width:767px) {
  .project-grid {grid-template-columns:1fr;}
  .project-grid .portfolio-three-item:nth-child(even of :not([hidden])) {margin-top:0;}
- .origin-layout {grid-template-columns:minmax(85px,28%) 1fr;gap:18px;}
- .origin-layout h2 {font-size:29px;margin-bottom:12px;}
- .origin-layout p {font-size:16px;}
  .tool-board {grid-template-columns:repeat(2,1fr);}
 }
 @media (hover:none) {
@@ -200,10 +193,7 @@ img, .hover__reveal-bg, .astro { filter: grayscale(1); }
 .about-three-right .about-three-counter .tw-btn-circle {width:128px;height:128px;margin:0;}
 .about-three-right .about-three-counter .tw-btn-circle-icon {font-size:24px;line-height:1.2;}
 .about-three-right .about-three-counter .tw-btn-circle span.text-heading {font-size:17px;}
-.tw-main-menu-mobile nav > ul > li > a {font-size:clamp(24px,4.5vh,52px);}
 
-.origin-photo {aspect-ratio:1414/2000;}
-.origin-photo img {object-fit:contain;}
 /* An ink rule follows the award text while the ranking stays in place. */
 #honors .feature-three-single,.letters-grid article {position:relative;}
 #honors .feature-three-single::after,.letters-grid article::after {
@@ -235,8 +225,6 @@ img, .hover__reveal-bg, .astro { filter: grayscale(1); }
 .topbar {display:flex;align-items:center;gap:clamp(16px,3vw,54px);min-height:66px;}
 .topbar a,.topbar button {color:var(--ink);}
 .topbar-name {display:inline-flex;align-items:center;gap:13px;white-space:nowrap;font:690 clamp(20px,2vw,29px)/1 var(--heading-font);letter-spacing:-.025em;}
-.orbit-mark {position:relative;display:inline-block;width:23px;height:23px;border:1.5px solid currentColor;border-radius:50%;}
-.orbit-mark::after {content:"";position:absolute;inset:6px -5px;border:1.5px solid currentColor;border-radius:50%;transform:rotate(-30deg);}
 .topbar-links,.topbar-actions {display:flex;align-items:center;}
 .topbar-links {gap:clamp(18px,2.3vw,35px);}
 .topbar-links a {font-size:14px;font-weight:550;padding-block:12px;}
@@ -285,7 +273,6 @@ img, .hover__reveal-bg, .astro { filter: grayscale(1); }
  .topbar-links {display:none;}
  .topbar-name {font-size:21px;gap:9px;}
  .topbar .topbar-cv {padding:10px 13px;}
- .orbit-mark {width:18px;height:18px;}
  .intro {padding-top:80px;}
  .intro-portrait img {height:auto;}
  .intro-stage {min-height:0;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);grid-template-rows:auto auto auto;}

@@ -1,41 +1,25 @@
+import './theme';
 type MotionWindow = Window & {
   ScrollSmoother?: { get(): { scrollTo(target: Element, smooth: boolean, position: string): void } | undefined };
   ScrollTrigger?: { refresh(): void };
 };
 
 const motion = window as MotionWindow;
-const themeButton = document.querySelector<HTMLButtonElement>('.theme-switch')!;
-function updateThemeLabel() {
-  const dark = document.documentElement.dataset.theme === 'dark';
-  const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
-  themeButton.querySelector('i')!.className = dark ? 'ph ph-sun' : 'ph ph-moon';
-  themeButton.setAttribute('aria-label', label);
-  themeButton.title = label;
-}
-updateThemeLabel();
-themeButton.addEventListener('click', () => {
-  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem('portfolio-theme', theme); } catch { /* Storage is optional. */ }
-  updateThemeLabel();
-});
-
-const menu = document.querySelector<HTMLElement>('.tw-offcanvas-2-area')!;
-const menuButton = document.querySelector<HTMLButtonElement>('.tw-offcanvas-open-btn')!;
-const closeButton = menu.querySelector<HTMLButtonElement>('.tw-offcanvas-2-close-btn')!;
-function syncMenu() {
-  const open = menu.classList.contains('opened');
+const menu = document.getElementById('site-menu')!;
+const menuButton = document.querySelector<HTMLButtonElement>('.topbar-menu')!;
+function setMenu(open: boolean) {
+  document.documentElement.classList.toggle('menu-open', open);
   menu.inert = !open;
+  document.querySelector<HTMLElement>('#smooth-wrapper')!.inert = open;
+  document.querySelector<HTMLElement>('.back-to-top-wrapper')!.inert = open;
   menuButton.setAttribute('aria-expanded', String(open));
-  if (open) menu.querySelector<HTMLElement>('a')?.focus({preventScroll:true});
+  menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  if (!open) menuButton.focus({preventScroll:true});
 }
-new MutationObserver(syncMenu).observe(menu, {attributes:true, attributeFilter:['class']});
-syncMenu();
+menuButton.addEventListener('click', () => setMenu(menu.inert));
+window.addEventListener('pageshow', () => { if (!menu.inert) setMenu(false); });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.classList.contains('opened')) {
-    closeButton.click();
-    menuButton.focus();
-  }
+  if (event.key === 'Escape' && !menu.inert) setMenu(false);
 });
 
 function visitSection(hash: string, smooth: boolean) {
@@ -50,7 +34,7 @@ document.addEventListener('click', event => {
   const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
   if (!anchor?.hash || !document.getElementById(anchor.hash.slice(1))) return;
   event.preventDefault();
-  if (menu.classList.contains('opened')) closeButton.click();
+  if (!menu.inert) setMenu(false);
   if (location.hash !== anchor.hash) history.pushState(null, '', anchor.hash);
   visitSection(anchor.hash, !matchMedia('(prefers-reduced-motion: reduce)').matches);
 });

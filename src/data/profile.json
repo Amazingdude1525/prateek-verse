@@ -177,6 +177,8 @@
   },
   "cipher": {
     "title": "Cipher",
+    "platform": "You can download Cipher’s Android APK from GitHub. I can’t confirm an iPhone release, so I don’t have a verified iOS download to share.",
+    "storage": "Cipher keeps your scan history locally using Hive. The project description doesn’t say whether it also syncs data to the cloud.",
     "aliases": ["cipher","qr","scanner","qrcode","qr code","generator"],
     "summary": "Cipher is a Flutter app for scanning and generating QR codes. It reads codes from a camera or an imported image and keeps a local scan history.",
     "detail": "An Android APK is available on GitHub. The viewer includes six original screens covering home, scanning, generation, history, event creation and settings. Generated codes can be saved or shared as PNG images.",

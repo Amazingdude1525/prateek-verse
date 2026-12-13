@@ -60,6 +60,17 @@ export function answerQuestion(question: string, previous: Topic[]): Reply {
   if (/^(thanks|thank you|cool|great)$/.test(query)) return message('You’re welcome. What else would you like to explore?');
 
   const command = commands.get(query);
+  const namedCipher = /\b(cipher|qr code|qr scanner)\b/.test(query);
+  const aboutCipher = namedCipher || (previous.length === 1 && previous[0] === 'cipher' &&
+    /\b(it|this|that|its|what about|how about)\b/.test(query));
+  if (aboutCipher && !/\b(muro|hivekey|hive key|compare|versus|vs)\b/.test(query)) {
+    const platform = /\b(ios|iphone|ipad|android|apk|install|download|app store|play store|platforms?)\b/.test(query);
+    const storage = /\b(cloud|sync|syncs|syncing|data storage)\b/.test(query);
+    if (platform || storage) {
+      const text = [platform && profile.cipher.platform, storage && profile.cipher.storage].filter(Boolean).join(' ');
+      return {text, topics:['cipher'], links:profile.cipher.links, localOnly:true};
+    }
+  }
   const stack = /\b(stack|tools?|technology|technologies|frameworks?|languages?|built with|made with|used|did he use|tech)\b/.test(query);
   const more = /\b(more|expand|details?|elaborate|impact|results?|metrics?|accuracy|precision|deep dive|challenges?|responsibilities|performance)\b/.test(query);
   const followUp = /\b(it|there|that|those|these|this|them|both|its|which one|repo|source|link|demo|when|why|what else|another example|show me|tell me more)\b/.test(query);
