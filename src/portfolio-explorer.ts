@@ -78,7 +78,7 @@ function appendLine(text: string, className: string) {
 }
 fetch('/api/ask').then(async response => {
   if (response.ok && response.headers.get('content-type')?.includes('application/json') && (await response.json()).enabled) {
-    mode.add(new Option('NVIDIA model', 'nvidia'));
+    mode.add(new Option('NVIDIA', 'nvidia', true, true));
   }
 }).catch(() => {});
 let sending = false;
@@ -87,6 +87,8 @@ form.addEventListener('submit', async event => {
   const question = input.value.trim();
   if (!question || sending) return;
   sending = true;
+  form.querySelector('button')!.disabled = true;
+  prompts.forEach(button => button.disabled = true);
   appendLine('❯ ' + question, 'terminal-question');
   input.value = '';
   const reply = appendLine('…', 'terminal-answer');
@@ -97,13 +99,17 @@ form.addEventListener('submit', async event => {
         method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question}),signal:AbortSignal.timeout(19000)
       });
       if (!response.ok) throw new Error('unavailable');
-      reply.textContent = (await response.json()).answer;
+      const {answer} = await response.json();
+      if (typeof answer !== 'string' || !answer.trim()) throw new Error('Missing answer');
+      reply.textContent = answer;
     } else reply.textContent = fallback;
   } catch {
     reply.textContent = 'NVIDIA is unavailable. From the portfolio: ' + fallback;
   } finally {
     sending = false;
-    log.scrollTop = log.scrollHeight;
+    form.querySelector('button')!.disabled = false;
+    prompts.forEach(button => button.disabled = false);
+    log.scrollTop += reply.getBoundingClientRect().top - log.getBoundingClientRect().top;
   }
 });
 prompts.forEach(button => button.addEventListener('click', () => {

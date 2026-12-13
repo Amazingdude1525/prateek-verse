@@ -7,8 +7,10 @@ const motion = window as MotionWindow;
 const themeButton = document.querySelector<HTMLButtonElement>('.theme-switch')!;
 function updateThemeLabel() {
   const dark = document.documentElement.dataset.theme === 'dark';
-  themeButton.textContent = dark ? 'Light mode' : 'Dark mode';
-  themeButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  themeButton.querySelector('i')!.className = dark ? 'ph ph-sun' : 'ph ph-moon';
+  themeButton.setAttribute('aria-label', label);
+  themeButton.title = label;
 }
 updateThemeLabel();
 themeButton.addEventListener('click', () => {

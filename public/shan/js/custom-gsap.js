@@ -58,6 +58,24 @@
     });
   }
 
+  // Keep reading and input surfaces stationary as the surrounding layers move.
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    const compact = () => window.innerWidth <= 700;
+    gsap.timeline({
+      scrollTrigger: { trigger: ".intro-stage", start: "top 90px", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+    })
+      .to(".intro-display", { y: () => compact() ? 14 : 56, ease: "none" }, 0)
+      .to(".intro-portrait img", { scale: () => compact() ? 1.018 : 1.045, transformOrigin: "50% 100%", ease: "none" }, 0);
+    gsap.fromTo(".track-rings", { yPercent: -9 }, {
+      yPercent: 9, ease: "none",
+      scrollTrigger: { trigger: ".kart-feature", start: "top bottom", end: "bottom top", scrub: true },
+    });
+    gsap.fromTo(".origin-photo img", { y: -4 }, {
+      y: 4, ease: "none",
+      scrollTrigger: { trigger: ".origin-layout", start: "top bottom", end: "bottom top", scrub: true },
+    });
+  });
+
   ////////////////////////////////////////////////////
   // 02. Char SplitText Js
   if ($(window).width() > 576 && $(".tw-char-animation").length > 0) {

@@ -75,4 +75,6 @@ export default defineConfig([
 
 ## Portfolio terminal
 
-The terminal answers from the published portfolio in `src/data/profile.json`. The profile mode works in the browser without an account or a model. To enable the additional NVIDIA option, set `NVIDIA_API_KEY` and `NVIDIA_MODEL` in the Vercel project environment and redeploy. Use the exact model ID provided for an available hosted chat endpoint in the NVIDIA account. The function calls NVIDIA’s chat completions API server-side. Billing, evaluation access and quotas depend on the selected endpoint and account.
+The landing terminal uses public facts from `src/data/profile.json`. Each entry pairs search keywords with a verified answer. Keep this file public-safe because the browser also uses it for offline answers.
+
+Generate a key on [NVIDIA Build](https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b). Add `NVIDIA_API_KEY` as a sensitive Production variable in Vercel and redeploy. The server uses `nvidia/nemotron-3.5-lightning-30b-a3b` by default. To choose another hosted chat model, set `NVIDIA_MODEL` to its exact model ID. When the key is configured, the terminal selects NVIDIA and falls back to portfolio answers if a request fails.
