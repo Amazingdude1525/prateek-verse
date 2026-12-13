@@ -116,3 +116,12 @@
   .origin-section figure {float:right;width:30%;max-width:150px;margin:0 0 15px 18px;}
   #origin-title {margin-bottom:18px;}
 }
+
+.privacy-notes {width:min(90%,740px);margin:auto;padding:clamp(105px,10vw,155px) 0 80px;}
+.privacy-notes :is(h1,h2) {color:var(--ink);font-family:var(--heading-font);line-height:1.06;}
+.privacy-notes h1 {font-size:clamp(40px,6vw,78px);margin-bottom:24px;}
+.privacy-notes h2 {font-size:clamp(26px,3vw,34px);margin:38px 0 14px;}
+.privacy-notes :is(p,li) {font-size:clamp(16px,1.3vw,18px);line-height:1.65;margin-bottom:16px;color:hsl(var(--body-color));}
+.privacy-notes ul {padding-left:1.25em;}
+.privacy-notes li {list-style:disc;}
+.privacy-notes a {text-decoration:underline;text-underline-offset:3px;color:var(--ink);overflow-wrap:anywhere;}

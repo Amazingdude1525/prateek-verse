@@ -153,3 +153,64 @@ html:has(#terminal-dialog[open]) {overflow:hidden;}
   @keyframes soft-pulse {to {opacity:.45;}}
   @keyframes window-in {from {transform:translateY(6px) scale(.985);opacity:.4;}}
 }
+
+/* Verification and contact states share the same Mac window. */
+.terminal-panel:not([data-view=locked]) .terminal-gate,
+.terminal-panel:not([data-view=contact]) .terminal-contact,
+.terminal-panel:not([data-view=chat]) :is(.terminal-input,.terminal-prompts,#terminal-help,#terminal-clear),
+.terminal-panel:is([data-view=locked],[data-view=contact]) .terminal-log,
+.terminal-panel[data-view=locked] .terminal-meta,
+.terminal-panel:not([data-view=review]) #show-contact {display:none;}
+.terminal-gate,.terminal-contact {
+  margin:auto 0; overflow:auto; overscroll-behavior:contain;
+  padding:15px var(--inset);font:400 14px/1.45 var(--body-font);color:#c5c5c9;
+}
+.terminal-gate strong,.terminal-contact strong {font:600 clamp(19px,1.5vw,23px)/1.2 var(--body-font);color:#fff;letter-spacing:-.02em;}
+.terminal-gate p,.terminal-contact p {color:inherit;font:inherit;margin:7px 0 15px;text-wrap:pretty;}
+.verify-field {
+  display:flex;gap:6px;align-items:center;padding:5px 5px 5px 12px;background:#262628;
+  border:1px solid #49494c;border-radius:12px;transition:border-color .18s;
+}
+.verify-field:focus-within {border-color:#c6c6ca;}
+.verify-field input {flex:1;min-width:0;width:0;outline:none!important;padding:0;font:400 14px/1.5 var(--body-font);color:white;border:0;background:none;}
+.verify-field input::placeholder {color:#aaaab0;}
+.verify-field input[name=code] {font:500 16px/1.4 var(--code-font);letter-spacing:.12em;}
+.verify-field button {flex:none;padding:9px 12px;font:600 13px/1.2 var(--body-font);color:#161616;background:#fff;border-radius:8px;}
+.verify-field button:hover {background:#dedede;}
+.terminal-gate button:disabled {opacity:.65;cursor:wait;}
+.verify-notes {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;color:#b7b7bc;font-size:12px;}
+.verify-notes a,.verify-notes button {color:#eee;font:inherit;}
+.verify-notes :is(a,button):hover,.terminal-meta button:hover {text-decoration:underline;text-underline-offset:3px;}
+#code-to {overflow-wrap:anywhere;color:#fff;font-weight:500;}
+#access-message {margin:8px 0 0;color:#fff;font-size:12px;}
+#access-message:empty {display:none;}
+.terminal-panel .terminal-meta {display:flex;flex-shrink:0;gap:8px;font-size:12px;}
+.terminal-meta button {padding:8px 0;}
+#quota-left {font:inherit;}
+.terminal-contact .contact-email {display:flex;align-items:center;justify-content:center;gap:8px;background:white;color:#111;border-radius:9px;padding:10px 6px;font-size:14px;font-weight:600;}
+.terminal-contact .contact-email:hover {background:#ddd;}
+.terminal-contact .verify-notes {justify-content:start;gap:18px;}
+#review-chat {margin-left:auto;}
+#terminal-dialog :is(.terminal-gate,.terminal-contact) {width:100%;max-width:540px;margin:auto;}
+#terminal-dialog :is(.terminal-gate,.terminal-contact) strong {font-size:clamp(23px,3.5vw,32px);}
+#terminal-dialog :is(.terminal-gate,.terminal-contact) p {font-size:16px;}
+#terminal-dialog .verify-field {padding:8px 8px 8px 14px;}
+#terminal-dialog .verify-field input {font-size:16px;}
+@media(max-width:1000px) {
+  .verify-field input {font-size:16px;}
+  .verify-field button {padding:9px 8px;font-size:12px;}
+  .terminal-gate,.terminal-contact {font-size:13px;padding-block:12px;}
+  .terminal-contact .contact-email {font-size:13px;}
+  .terminal-contact .verify-notes {gap:10px;}
+  .terminal-panel .terminal-meta {font-size:11px;}
+  .landing-terminal[data-view=locked] {min-width:0;}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .verify-gmail,.terminal-contact strong,.terminal-contact p,.terminal-contact .contact-email,.terminal-contact .verify-notes {
+    display:block;animation:terminal-arrive .36s ease-out backwards;
+  }
+  .terminal-contact p {animation-delay:.08s;}
+  .terminal-contact .contact-email {display:flex;animation-delay:.16s;}
+  .terminal-contact .verify-notes {display:flex;animation-delay:.24s;}
+  @keyframes terminal-arrive {from {opacity:0;transform:translateY(9px);}}
+}

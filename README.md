@@ -71,12 +71,20 @@ export default defineConfig([
   },
 ])
 ```
- 
 
 ## Portfolio terminal
 
-The Mac-style window on the landing page supports streaming answers, Shift+Enter for a line break, copy, stop, minimize and expand. Red closes and resets the session. Yellow preserves it. Green toggles the large view. In NVIDIA mode the server sends the current question, recent topic names, up to three earlier answers and the public profile to the model. Prior questions stay in browser memory. Switching to Profile mode clears the model context and answers locally.
+Visitors can browse the portfolio without signing in. Only the terminal requires a Gmail code. Read the visitor notice at /privacy/. The profile in `src/data/profile.json` is public. Never add secrets or private details.
 
-The landing terminal uses public facts from `src/data/profile.json`. Each topic includes matching phrases, a verified summary, supporting details and links. Project entries also describe their stack. Use /help to see commands, the arrow keys for question history and /clear to reset the conversation. Keep this file public-safe because the browser also uses it for offline answers.
+Production uses these Vercel server variables. Never put keys in VITE_ variables or commit an environment file.
 
-Generate a key on [NVIDIA Build](https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b). Add `NVIDIA_API_KEY` as a sensitive Production variable in Vercel and redeploy. The server uses `nvidia/nemotron-3.5-lightning-30b-a3b` by default. To choose another hosted chat model, set `NVIDIA_MODEL` to its exact model ID. When the key is configured, the terminal selects NVIDIA and falls back to portfolio answers if a request fails.
+- Descope User Auth supplies DESCOPE_PROJECT_ID and optionally NEXT_PUBLIC_DESCOPE_BASE_URL. Enable six-digit email OTP. Set expiry to five minutes or longer. The server caps challenges at five minutes.
+- Upstash Redis supplies KV_REST_API_URL and KV_REST_API_TOKEN. Use a dedicated non-evicting store. Sessions and counters expire at midnight India time.
+- TERMINAL_SECRET is an independent random secret of at least 32 bytes used to key the email, session and network hashes. Rotation invalidates current sessions and usage identifiers.
+- NVIDIA_API_KEY enables hosted answers. NVIDIA_MODEL optionally overrides the default model in api/ask.js.
+
+The server enforces five accepted questions per normalized Gmail address per IST date. New chats, multiple devices and repeat verification share the same usage. /clear and /help are free. The portfolio never saves transcripts in Redis. The browser sends the current question, topic hints and up to three previous replies to the model through the server.
+
+Run `node --test tests/terminal.test.js` with Node 22+ for provider-isolated tests, then `npm run build`. Vite preview serves static assets only. Test real code delivery in a configured HTTPS deployment. No test codes are accepted by the application.
+
+For deletion requests, verify the requester controls the Gmail address. Delete the corresponding Descope user from this project and confirm completion to the requester. Session and rate-limit records have separate expiry times described in the privacy notice.

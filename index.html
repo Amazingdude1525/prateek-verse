@@ -132,7 +132,7 @@
               </div>
               <section id="terminal" class="landing-terminal" aria-label="Prateek’s AI assistant">
                 <button id="terminal-restore" type="button" hidden><i class="ph ph-terminal-window" aria-hidden="true"></i><span>Open terminal</span><i class="ph ph-caret-up" aria-hidden="true"></i></button>
-                <div class="terminal-panel">
+                <div class="terminal-panel" data-view="locked">
                   <div class="terminal-bar">
                     <div class="window-lights">
                       <button type="button" id="terminal-close" aria-label="Close and clear chat" title="Close and clear chat"><span>×</span></button>
@@ -143,6 +143,39 @@
                     <div class="terminal-actions">
                       <button type="button" id="terminal-clear" aria-label="New chat" title="New chat"><i class="ph ph-note-pencil" aria-hidden="true"></i></button>
                       <button type="button" id="terminal-expand" aria-label="Expand terminal" title="Expand terminal"><i class="ph ph-arrows-out-simple" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                  <div class="terminal-gate">
+                    <form class="verify-gmail" id="gmail-form">
+                      <strong>Ask Prateek’s AI<span class="terminal-caret" aria-hidden="true"></span></strong>
+                      <p>Verify your Gmail for 5 questions a day. This limits spam and keeps access fair.</p>
+                      <div class="verify-field">
+                        <input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-label="Gmail address" placeholder="you@gmail.com" required>
+                        <button type="submit">Send code <span aria-hidden="true">→</span></button>
+                      </div>
+                      <div class="verify-notes"><span>No inbox access</span><a href="/privacy/" target="_blank" rel="noopener">Privacy notes ↗</a></div>
+                    </form>
+                    <form class="verify-gmail" id="code-form" hidden>
+                      <strong>Check your Gmail</strong>
+                      <p>Enter the 6-digit code sent to <b id="code-to"></b>. It expires in 5 minutes.</p>
+                      <div class="verify-field">
+                        <input name="code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" aria-label="Verification code" placeholder="000000" required>
+                        <button type="submit">Verify <span aria-hidden="true">→</span></button>
+                      </div>
+                      <div class="verify-notes"><button type="button" id="change-gmail">Change email</button><button type="button" id="resend-code">Resend</button></div>
+                    </form>
+                    <p role="status" id="access-message"></p>
+                  </div>
+                  <div class="terminal-contact" aria-live="polite">
+                    <div>
+                      <strong>Connect with Prateek</strong>
+                      <p>You’ve used all 5 questions. Ask me directly or come back after midnight IST.</p>
+                      <a class="contact-email" href="mailto:prateekdas5255@gmail.com"><i class="ph ph-envelope" aria-hidden="true"></i> prateekdas5255@gmail.com ↗</a>
+                      <div class="verify-notes">
+                        <a href="https://www.linkedin.com/in/prateek-das-a45215252/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                        <a href="https://github.com/Amazingdude1525" target="_blank" rel="noopener">GitHub ↗</a>
+                        <button type="button" id="review-chat">View chat</button>
+                      </div>
                     </div>
                   </div>
                   <div class="terminal-log" role="log" aria-label="Portfolio conversation" aria-live="polite" tabindex="0">
@@ -162,9 +195,10 @@
                     <button type="submit" aria-label="Send message" title="Send message"><i class="ph ph-arrow-up" aria-hidden="true"></i></button>
                   </form>
                   <div class="terminal-meta">
-                    <select id="answer-mode" aria-label="Answer source"><option value="profile">Profile</option></select>
-                    <span>Shift + Enter for a new line</span>
+                    <output id="quota-left" aria-live="polite"></output>
+                    <button type="button" id="show-contact">Contact Prateek ↗</button>
                     <button type="button" id="terminal-help">/help</button>
+                    <button type="button" id="sign-out">Sign out</button>
                   </div>
                 </div>
               </section>
@@ -971,6 +1005,7 @@
               <div class="row">
                 <div class="col-xl-12">
                   <div class="footer-three-bottom text-center">
+                    <a href="/privacy/" class="text-white">Terminal privacy notes ↗</a>
                     <h5 class="footer-three-bottom-title text-white text-center">Prateek</h5>
                   </div>
                 </div>

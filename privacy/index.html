@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Why the portfolio terminal verifies your Gmail, what goes to the AI service, and how to request deletion.">
+  <title>Terminal privacy notes | Prateek Das</title>
+  <script src="/theme-init.js"></script>
+  <link rel="stylesheet" href="/shan/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/shan/css/main.css">
+  <link rel="stylesheet" href="/src/monochrome.css">
+  <link rel="stylesheet" href="/src/launch.css">
+</head>
+<body>
+  <header class="header header-three">
+    <div class="container"><div class="topbar">
+      <a class="topbar-name" href="/">Prateek Das</a>
+      <div class="topbar-actions">
+        <button class="theme-switch" type="button" aria-label="Switch theme"><i class="ph ph-moon" aria-hidden="true"></i></button>
+        <a class="topbar-cv" href="/#terminal">Terminal ↗</a>
+      </div>
+    </div></div>
+  </header>
+  <main class="privacy-notes">
+    <span class="developer-label">// Updated 13 December 2026</span>
+    <h1>Terminal privacy notes</h1>
+    <p>I’m Prateek Das. You can <a href="/#projects">browse my projects</a>, read my résumé or <a href="mailto:prateekdas5255@gmail.com">email me directly</a> without signing in. Only the AI terminal needs verification.</p>
+    <h2>Why ask for Gmail?</h2>
+    <p>AI requests use a shared allowance. Verifying one inbox per visitor helps limit automated requests and gives more people a chance to use the terminal. You get <strong>five questions per Gmail inbox per day</strong>, across browsers and devices. The limit resets at midnight India Standard Time (UTC+5:30). Dots and +tags in your Gmail address don’t give you extra questions.</p>
+    <p>Each accepted question counts, including a stopped response or a profile answer if the AI is unavailable. Help, clearing the chat and signing out don’t use questions or reset the count.</p>
+    <h2>What happens when you request a code?</h2>
+    <p>When you select “Send code”, the site sends your normalized Gmail address to Descope. Descope creates or finds a login record, emails you a one-time code and verifies the code you enter. Use the newest code in this browser within five minutes. Never share it with anyone, including me.</p>
+    <p>The terminal never asks for a Google password or permission to read your inbox. I use your sign-in address for verification and abuse prevention. I don’t sell it, add it to a mailing list or use it for marketing.</p>
+    <h2>What’s stored and for how long?</h2>
+    <ul>
+      <li><strong>Essential cookies.</strong> This site uses secure, HTTP-only cookies with random identifiers. The verification cookie lasts up to five minutes. The session ends when you sign out or at midnight IST.</li>
+      <li><strong>Temporary counters.</strong> Upstash Redis stores keyed hashes of your inbox and session identifiers with your daily usage until midnight IST. Separate counters for verification attempts and code requests use hashed identifiers, including a hash of your network address, for up to one hour. The database doesn’t store your plain email, code or chat.</li>
+      <li><strong>Login records.</strong> Descope keeps a record that includes your email for repeat sign-ins. Signing out does not delete it. You can ask me to delete it at any time.</li>
+      <li><strong>Hosting.</strong> Vercel hosts the site and handles requests, including IP addresses. The service providers may keep their own operational or security logs and may process data outside your country. The daily reset applies to the terminal allowance, not those logs.</li>
+    </ul>
+    <h2>Where do my questions go?</h2>
+    <p>The site uses NVIDIA to generate answers. For AI replies, the site sends your current question, relevant topic names, up to three previous assistant replies and my public professional profile. It does not attach your login email or code. Please leave private details, passwords and confidential work out of questions. AI replies can be inaccurate.</p>
+    <p>Chat history stays in this tab’s memory. Use <strong>/clear</strong> to erase the visible conversation or <strong>Sign out</strong> to end your session. Clearing the chat doesn’t undo information already sent to a provider. The theme preference is saved separately on your device.</p>
+    <h2>Questions or deletion requests</h2>
+    <p>To ask about your data, correct it or request deletion, email <a href="mailto:prateekdas5255@gmail.com?subject=Terminal%20privacy%20request">prateekdas5255@gmail.com</a> from the address you used. Please don’t include a verification code. If you’d rather skip verification, I’m also on <a href="https://www.linkedin.com/in/prateek-das-a45215252/">LinkedIn</a>.</p>
+  </main>
+  <script type="module" src="/src/theme.ts"></script>
+</body>
+</html>

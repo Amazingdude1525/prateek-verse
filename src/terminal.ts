@@ -1,14 +1,14 @@
 import { answerQuestion, type Reply } from './profile-answers';
+import { canAsk, focusTerminal, lockTerminal, updateQuota } from './terminal-access';
 
 const home = document.querySelector<HTMLElement>('#terminal')!;
 const panel = home.querySelector<HTMLElement>('.terminal-panel')!;
 const dialog = document.querySelector<HTMLDialogElement>('#terminal-dialog')!;
 const expand = panel.querySelector<HTMLButtonElement>('#terminal-expand')!;
 const restore = home.querySelector<HTMLButtonElement>('#terminal-restore')!;
-const form = panel.querySelector<HTMLFormElement>('form')!;
+const form = panel.querySelector<HTMLFormElement>('.terminal-input')!;
 const input = form.querySelector('textarea')!;
 const submit = form.querySelector('button')!;
-const mode = panel.querySelector<HTMLSelectElement>('#answer-mode')!;
 const log = panel.querySelector<HTMLElement>('.terminal-log')!;
 const prompts = panel.querySelectorAll<HTMLButtonElement>('.terminal-prompts button');
 const history: string[] = [];
@@ -41,7 +41,10 @@ function setExpanded(open: boolean) {
   }
   resizeInput();
   log.scrollTop = atEnd ? log.scrollHeight : scrollTop;
-  if (!panel.hidden) (open ? input : expand).focus({preventScroll:true});
+  if (!panel.hidden) {
+    if (open) focusTerminal();
+    else expand.focus({preventScroll:true});
+  }
 }
 function zoom() {
   if (dialog.open) dialog.close();
@@ -68,14 +71,13 @@ restore.addEventListener('click', () => {
   restore.hidden = true;
   panel.hidden = false;
   resizeInput();
-  input.focus({preventScroll:true});
+  focusTerminal();
 });
 
 function setBusy(busy: boolean) {
   submit.title = busy ? 'Stop response' : 'Send message';
   submit.setAttribute('aria-label', submit.title);
   submit.querySelector('i')!.className = busy ? 'stop-icon' : 'ph ph-arrow-up';
-  mode.disabled = busy;
   log.setAttribute('aria-busy', String(busy));
 }
 function clearChat() {
@@ -88,8 +90,10 @@ function clearChat() {
   input.value = '';
   resizeInput();
   log.querySelectorAll('.chat-turn').forEach(turn => turn.remove());
-  input.focus({preventScroll:true});
+  if (canAsk()) input.focus({preventScroll:true});
 }
+panel.addEventListener('terminal-lock', clearChat);
+panel.addEventListener('terminal-ready', resizeInput);
 panel.querySelector('#terminal-clear')!.addEventListener('click', clearChat);
 input.addEventListener('keydown', event => {
   if (event.isComposing || event.shiftKey) return;
@@ -174,21 +178,8 @@ function finish(line: ReturnType<typeof appendTurn>, text: string, links: Reply[
   }
 }
 
-async function detectModel() {
-  try {
-    const response = await fetch('/api/ask', {signal:AbortSignal.timeout(6000)});
-    if (response.ok && response.headers.get('content-type')?.includes('application/json') && (await response.json()).enabled) {
-      mode.add(new Option('NVIDIA', 'nvidia', true, history.length === 0));
-    }
-  } catch {
-    // The bundled answers work without an API connection.
-  }
-}
-void detectModel();
-mode.addEventListener('change', () => { replies.length = 0; });
-
 async function ask(question: string) {
-  if (!question || activeRequest) return;
+  if (!canAsk() || !question || activeRequest) return;
   if (/^\/?(clear|cls)$/i.test(question)) return clearChat();
   const local = answerQuestion(question, context);
   const previous = context;
@@ -200,21 +191,29 @@ async function ask(question: string) {
   input.value = '';
   resizeInput();
   const line = appendTurn(question);
-  if (mode.value !== 'nvidia' || local.localOnly) {
-    if (local.topics.length) replies.length = 0;
-    finish(line, local.text, local.links);
-    return;
-  }
+  if (/^(\/?(help|commands|man)|\?)$/i.test(question)) return finish(line, local.text, {});
   const request = new AbortController();
   activeRequest = request;
   setBusy(true);
   const signal = AbortSignal.any([request.signal, AbortSignal.timeout(28000)]);
   let text = '';
+  let left: number | undefined;
   try {
     const response = await fetch('/api/ask', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({question, previous, topics:local.topics, replies, stream:true}), signal
+      body:JSON.stringify(local.localOnly ? {profileOnly:true, question:'Profile request'}
+        : {question, previous, topics:local.topics, replies, stream:true}), signal
     });
+    if (activeRequest !== request) return;
+    if (response.status === 401) return lockTerminal('Your session ended. Please verify again.');
+    const count = response.headers.get('X-Questions-Remaining');
+    if (count && /^[0-5]$/.test(count)) left = Number(count);
+    if (response.status === 429) {
+      line.turn.remove();
+      left = 0;
+      return;
+    }
+    if (left === undefined) throw new Error('Could not verify quota');
     if (!response.ok || !response.body) throw new Error('Model unavailable');
     if (response.headers.get('content-type')?.includes('text/plain')) {
       const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -228,7 +227,12 @@ async function ask(question: string) {
         if (following && (dialog.open || line.body.offsetHeight < log.clientHeight)) log.scrollTop = log.scrollHeight;
       }
     } else {
-      text = (await response.json()).answer;
+      const data = await response.json();
+      if (data.profile) {
+        if (local.topics.length) replies.length = 0;
+        return finish(line, local.text, local.links);
+      }
+      text = data.answer;
     }
     if (typeof text !== 'string' || !text.trim()) throw new Error('Missing answer');
     if (activeRequest !== request) return;
@@ -238,11 +242,20 @@ async function ask(question: string) {
   } catch {
     if (activeRequest !== request) return;
     if (request.signal.aborted) finish(line, text || 'Response stopped.', {});
-    else finish(line, local.text, local.links, true);
+    else if (left !== undefined) finish(line, local.text, local.links, true);
+    else finish(line, 'Couldn’t verify today’s limit. Please try again.', {});
   } finally {
     if (activeRequest === request) {
       activeRequest = undefined;
       setBusy(false);
+      if (left !== undefined) updateQuota(left);
+      else {
+        // A stopped request may already have used a slot on the server.
+        try {
+          const status = await (await fetch('/api/terminal',{cache:'no-store'})).json();
+          if (!activeRequest && canAsk() && status.authenticated) updateQuota(status.remaining);
+        } catch { /* The server checks the limit again before the next answer. */ }
+      }
     }
   }
 }

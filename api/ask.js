@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { checkRequest, failure, quota } from '../server/access.js';
 
 const profile = JSON.parse(readFileSync(new URL('../src/data/profile.json', import.meta.url), 'utf8'));
 const defaultModel = 'nvidia/nemotron-3.5-lightning-30b-a3b';
@@ -49,9 +50,8 @@ export default async function handler(req, res) {
   const key = configured.match(/\bnvapi-[A-Za-z0-9._~-]+/)?.[0]
     || (/^[A-Za-z0-9._~-]+$/.test(configured) ? configured : '');
   if (configured && !key) console.warn('Portfolio model invalid key format');
-  if (req.method === 'GET') return res.status(200).json({enabled: Boolean(key)});
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'GET, POST');
+    res.setHeader('Allow', 'POST');
     return res.status(405).end();
   }
   if (!key) return res.status(503).json({error:'Model is offline.'});
@@ -59,6 +59,16 @@ export default async function handler(req, res) {
   if (typeof question !== 'string' || !question.trim() || question.length > 450) {
     return res.status(400).json({error:'Enter a question of 1–450 characters.'});
   }
+  try {
+    checkRequest(req);
+    const {remaining,resetAt,blocked} = await quota(req, true);
+    res.setHeader('X-Questions-Remaining',String(remaining));
+    res.setHeader('X-Quota-Reset',String(resetAt));
+    if (blocked) return res.status(429).json({error:'Daily limit reached.',remaining,resetAt});
+  } catch (error) {
+    return failure(res,error);
+  }
+  if (req.body.profileOnly === true) return res.status(200).json({profile:true});
 
   // Earlier questions stay in the browser. Keep untrusted context out of the system message.
   const replies = Array.isArray(req.body.replies) ? req.body.replies.slice(-3)

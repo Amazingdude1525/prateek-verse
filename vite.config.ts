@@ -10,6 +10,7 @@ export default defineConfig({
         portfolio: path.resolve(__dirname, "index.html"),
         blogs: path.resolve(__dirname, "blogs/index.html"),
         intellectualProperty: path.resolve(__dirname, "intellectual-property/index.html"),
+        privacy: path.resolve(__dirname, "privacy/index.html"),
       },
     },
   },
