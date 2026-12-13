@@ -80,6 +80,13 @@
 .terminal-meta button:hover,.terminal-meta select:hover {color:white;}
 .landing-terminal .terminal-meta span {display:none;}
 .terminal-panel:has(.chat-turn) :is(.terminal-intro,.terminal-prompts) {display:none;}
+@media (min-width:1200px) {
+  .landing-terminal .terminal-panel:has(.chat-turn) {
+    --extra:min(80px,calc(20vw - 218px));
+    height:calc(282px + var(--extra));
+    margin-top:calc(-1 * var(--extra));
+  }
+}
 .chat-turn {display:flex;flex-direction:column;align-items:start;gap:12px;padding:14px 0 4px;}
 .terminal-log .terminal-question {
   align-self:end;margin-left:10%;padding:8px 13px;border-radius:15px 15px 4px 15px;
