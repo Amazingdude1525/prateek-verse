@@ -75,6 +75,6 @@ export default defineConfig([
 
 ## Portfolio terminal
 
-The landing terminal uses public facts from `src/data/profile.json`. Each entry pairs search keywords with a verified answer. Keep this file public-safe because the browser also uses it for offline answers.
+The landing terminal uses public facts from `src/data/profile.json`. Each topic includes matching phrases, a verified summary, supporting details and links. Project entries also describe their stack. Use /help to see commands, the arrow keys for question history and /clear to reset the conversation. Keep this file public-safe because the browser also uses it for offline answers.
 
 Generate a key on [NVIDIA Build](https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b). Add `NVIDIA_API_KEY` as a sensitive Production variable in Vercel and redeploy. The server uses `nvidia/nemotron-3.5-lightning-30b-a3b` by default. To choose another hosted chat model, set `NVIDIA_MODEL` to its exact model ID. When the key is configured, the terminal selects NVIDIA and falls back to portfolio answers if a request fails.

@@ -220,10 +220,25 @@
               </div>
               <section id="terminal" class="landing-terminal" aria-labelledby="terminal-title">
                 <div class="terminal-panel">
-                  <div class="terminal-bar"><h2 id="terminal-title">Prateek’s terminal</h2><select id="answer-mode" aria-label="Answer source"><option value="profile">Portfolio answers</option></select></div>
-                  <div class="terminal-log" role="log" aria-live="polite" aria-relevant="additions"><p>Ask about my projects, experience, or skills.</p></div>
-                  <div class="terminal-prompts"><button type="button">Experience</button><button type="button">Apps</button><button type="button">Skills</button></div>
-                  <form class="terminal-input"><span aria-hidden="true">❯</span><input aria-label="Ask a portfolio question" placeholder="Ask a question…" maxlength="450" required autocomplete="off"><button type="submit">Ask <span aria-hidden="true">↵</span></button></form>
+                  <div class="terminal-bar">
+                    <h2 id="terminal-title">Prateek’s terminal</h2>
+                    <div class="terminal-actions">
+                      <select id="answer-mode" aria-label="Answer source"><option value="profile">Profile</option></select>
+                      <button type="button" id="terminal-clear" aria-label="Clear chat" title="Clear chat"><i class="ph ph-trash" aria-hidden="true"></i></button>
+                      <button type="button" id="terminal-expand" aria-label="Expand terminal" title="Expand terminal"><i class="ph ph-arrows-out-simple" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                  <div class="terminal-log" role="log" aria-label="Portfolio conversation" aria-live="polite" tabindex="0">
+                    <p>Ask about Prateek’s work or type <kbd>/help</kbd> for commands.</p>
+                  </div>
+                  <div class="terminal-prompts">
+                    <button type="button">Experience</button><button type="button">Apps</button><button type="button">Skills</button>
+                  </div>
+                  <form class="terminal-input">
+                    <span aria-hidden="true">❯</span>
+                    <input aria-label="Ask a portfolio question" placeholder="Ask a question…" maxlength="450" required autocomplete="off">
+                    <button type="submit">Ask <span aria-hidden="true">↵</span></button>
+                  </form>
                 </div>
               </section>
             </div>
@@ -1063,6 +1078,7 @@
       </div>
     </div>
     <!-- Jquery js -->
+    <dialog id="terminal-dialog" aria-label="Prateek’s terminal"></dialog>
     <dialog id="phone-viewer" aria-labelledby="phone-title">
       <div class="phone-dialog-head"><h2 id="phone-title"></h2><button type="button" class="phone-close" aria-label="Close app preview">✕</button></div>
       <figure class="phone-figure"><div class="device-frame"><img id="phone-image" alt=""></div>

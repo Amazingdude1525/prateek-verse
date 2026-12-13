@@ -328,3 +328,32 @@ img, .hover__reveal-bg, .astro { filter: grayscale(1); }
 @media(max-width:370px){.topbar .theme-switch {margin:0;}.topbar .topbar-cv {padding:9px 10px;}.topbar-actions{gap:0;}}
 
 @media(max-width:370px){.topbar {gap:3px;}.topbar-name {gap:6px;font-size:18px;}.topbar :is(.theme-switch,.topbar-menu){width:34px;}.topbar .topbar-cv {font-size:12px;gap:5px;}}
+/* Both terminal sizes share the same conversation and controls. */
+.terminal-actions {display:flex;align-items:center;gap:3px;}
+.terminal-actions button {display:grid;place-items:center;width:30px;height:32px;border-radius:5px;background:transparent;color:#ddd;font-size:18px;}
+.terminal-actions button:hover,.terminal-prompts button:hover {background:#393939;color:#fff;}
+.terminal-actions select {max-width:95px;min-width:0;font-size:12px;}
+.terminal-log {overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:#666 #222;}
+.terminal-log kbd {color:#fff;font-size:inherit;padding:0;background:none;}
+.terminal-panel .terminal-bar {flex-wrap:wrap;}
+.terminal-panel .terminal-input input {min-width:0;color:white;}
+.terminal-panel .terminal-input input::placeholder {color:#bcbcbc;}
+.terminal-panel .terminal-question {margin-bottom:5px;}
+.terminal-panel .terminal-answer {margin-bottom:18px;line-height:1.55;}
+.answer-links {display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;}
+.answer-links a {color:white;text-decoration:underline;text-underline-offset:3px;font:inherit;}
+.answer-links a:hover {text-decoration-thickness:2px;}
+#terminal-dialog {position:fixed;inset:0;margin:auto;width:min(94vw,760px);max-width:100vw;max-height:94dvh;padding:0;border:0;background:none;border-radius:14px;}
+#terminal-dialog::backdrop {background:#070707bf;backdrop-filter:blur(5px);}
+#terminal-dialog .terminal-panel {display:flex;flex-direction:column;height:min(85dvh,720px);padding:clamp(14px,3vw,28px);}
+#terminal-dialog .terminal-log {flex:1;min-height:0;height:auto;}
+#terminal-dialog .terminal-input input {font-size:16px;}
+#terminal-dialog .terminal-actions button {width:36px;height:36px;}
+#terminal-dialog .terminal-actions select:has(option:only-child) {display:none;}
+html:has(#terminal-dialog[open]) {overflow:hidden;}
+@media (max-width:900px) {
+  .terminal-actions button {width:32px;}
+  .terminal-bar h2 {font-size:17px;}
+  .terminal-panel .terminal-bar {gap:6px;}
+  .terminal-panel .terminal-input input {font-size:16px;}
+}

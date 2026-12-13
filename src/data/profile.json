@@ -1,26 +1,354 @@
-[
- ["about education degree student university college graduate graduation introduce yourself background who are you qualifications", "Prateek Das is pursuing a B.Tech in Computer Science and Engineering at VIT Bhopal from August 2025 to June 2029. He builds software for computer vision, chemistry education and mobile devices."],
- ["tata motors internship inspection yolo latency jetson computer vision", "As an AI intern at Tata Motors in Lucknow from May to July 2026, Prateek deployed a YOLOv8 inspection system on Trim Line 2. It verified 13 assembly classes in under 1.5 seconds and achieved 91.3% mAP@50 with 89.7% precision. He benchmarked NVIDIA Jetson inference and integrated RTSP and USB cameras, a Flask service, barcode scanning, and CSV audit logging on Linux."],
- ["chempass backend database chemistry employer startup", "Since June 2026, Prateek has worked as a backend developer at ChemPass, a US-based education technology startup. He owns backend architecture, database design and Python integrations that turn organic chemistry data into interactive learning features."],
- ["experience jobs work worked roles leadership", "Prateek has worked in computer vision at Tata Motors and backend engineering at ChemPass. He also leads contributors on Nucleus through GirlScript and holds technical and operational roles at GDG and the iOS Club at VIT Bhopal."],
- ["apps mobile android try phone applications", "Try Muro for daily facts and local weather, Cipher for QR scanning and generation, or HiveKey for its user and admin dashboards. Each mobile project in Selected projects has an Explore screens button."],
- ["muro weather facts kotlin", "Muro is Prateek’s Kotlin and Jetpack Compose Android app. Its feed pairs facts with local weather. The phone preview lets you explore the original feed, Nexus and profile sign-in screens."],
- ["cipher qr scanner generate generator history events", "Cipher is a Flutter QR utility. You can scan with the camera or import an image, generate codes and review local history. Its gallery includes the scanner, generator, events and settings screens."],
- ["hivekey admin dashboard", "HiveKey is a React Native app designed for Android and iOS with separate user and admin dashboards. Both screens are shown in the mobile project preview."],
- ["recommendation recommendations recommends recommend reference references letters lor endorses", "Renee E. Reardon, founder and CEO of ChemPass, describes Prateek’s work translating chemistry data into software. Anubhavi Jaiswal, head of GDG at VIT Bhopal, credits his mobile engineering and teamwork on Vconnect. Both signed letters are in Recommendations."],
- ["projects built portfolio demos", "Prateek’s projects include Nucleus for interactive chemistry, IntelliMock for interview practice, StockUp for warehouse navigation, BioDex for wildlife sightings and Particle Universe for creative coding. Selected projects includes previews and links."],
- ["nucleus girlscript gssoc open source contributors", "Prateek leads Nucleus, a browser-based 3D chemistry lab with molecular exploration and gesture controls. Since May 2026, he has served as a GirlScript Summer of Code project administrator. He coordinates at least five contributors, issue triage, reviews and releases."],
- ["intellimock interviews", "IntelliMock provides role-specific interview practice with speech recognition, résumé analysis, facial-expression feedback and downloadable reports."],
- ["contxt context tokens llm", "Contxt-X is an inference-pipeline design that uses query relevance and dynamic token budgets to decide which context to retain."],
- ["stockup warehouse inventory", "StockUp tracks warehouse inventory, allocates orders and guides pickers to row and bin locations using Next.js, TypeScript and Supabase."],
- ["biodex wildlife", "BioDex maps community photo sightings of urban wildlife and presents them in an observation gallery."],
- ["particle universe particleverse gestures", "Particle Universe is a Three.js browser lab where hand gestures or a mouse sculpt and animate particle formations."],
- ["gdg vconnect google android co-lead", "At GDG on Campus, VIT Bhopal, Prateek joined in December 2025 as an Android developer and became technical co-lead for 2026–27. His recommendation describes mobile architecture, API integration and reliability work on Vconnect."],
- ["ios club secretary swiftui", "As general secretary of the iOS Club at VIT Bhopal for 2026–27, Prateek coordinates operations and technical initiatives after serving as a developer and student coordinator."],
- ["skills tools languages stack technologies frameworks python opencv", "Prateek works with Python, TypeScript, Kotlin, Dart and SQL. His toolkit includes OpenCV and YOLOv8 for vision, React and Three.js for the web, Flutter and Jetpack Compose for mobile, and PostgreSQL for data."],
- ["awards honors achievements competitions hackathon", "Prateek won VisualizeX at IIT Bombay, placed second in IIIT Lucknow’s AI résumé screening hackathon and third in Amity University’s game development hackathon. He qualified for InPhO after ranking in his centre’s top 10% in NSEP 2024–25, and scored in the top 2.4% in JEE."],
- ["class origin childhood vfx photoshop premiere start", "By the time I was in Class 3, while others were learning to type, I was already experimenting with VFX pipelines using Photoshop and Premiere Pro. — Prateek Das"],
- ["school schooling grades marks dps secondary", "Prateek attended Delhi Public School, scoring 91.0% in Class X in 2023 and 90.4% in Class XII in 2025."],
- ["kart racing karting go-kart", "Prateek is pictured in go-kart number 02 in the About section, captioned “Where precision meets pace.”"],
- ["contact reach email hire linkedin github", "You can reach Prateek at prateekdas5255@gmail.com. His public GitHub profile is https://github.com/Amazingdude1525 and his LinkedIn is https://www.linkedin.com/in/prateek-das-a45215252/."]
-]
+{
+  "intro": {
+    "title": "Prateek Das",
+    "aliases": ["whoami","introduce yourself","who is prateek","who are you","tell me about yourself","tell me about prateek","overview","background","bio","about","introduction","profile"],
+    "summary": "Prateek Das is a computer science undergraduate at VIT Bhopal. He builds computer vision systems, backend services, mobile apps and interactive 3D software.",
+    "detail": "His work ranges from camera-based assembly checks at Tata Motors to organic chemistry software at ChemPass. He also leads development of Nucleus, an open-source virtual lab.",
+    "links": {
+      "About": "#about",
+      "Selected work": "#projects"
+    }
+  },
+  "education": {
+    "title": "Education",
+    "aliases": ["education","degree","studying","studies","study","university","college","vit","bhopal","graduation","graduate","btech","b tech","qualifications","branch","major","batch"],
+    "summary": "Prateek is pursuing a B.Tech in Computer Science and Engineering (Core) at VIT Bhopal, from August 2025 to June 2029.",
+    "detail": "Alongside his degree, he contributes to Google Developer Groups on Campus and the iOS Club at VIT Bhopal.",
+    "links": {
+      "Experience": "#experience"
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "aliases": ["experience","career","jobs","roles","work history","worked","companies","professional experience","work","current role"],
+    "summary": "Prateek worked on assembly-line computer vision at Tata Motors and builds backend systems for ChemPass. He also leads Nucleus contributors through GirlScript Summer of Code.",
+    "detail": "His campus roles include technical co-lead at GDG on Campus and general secretary of the iOS Club. Ask about any of these roles for dates, tools and responsibilities.",
+    "links": {
+      "Experience": "#experience"
+    }
+  },
+  "tata": {
+    "title": "Tata Motors",
+    "aliases": ["tata motors","tata","motors","internship","intern","trim line","inspection","yolo","yolov8","yolov8s","jetson","latency","verification","mAP50","assembly line","barcode","ocr","lucknow"],
+    "summary": "As an AI intern at Tata Motors in Lucknow from May to July 2026, Prateek deployed visual inspection on Trim Line 2 for commercial vehicle assembly. Verification took under 1.5 seconds across 13 classes.",
+    "detail": "He fine-tuned YOLOv8s to 91.3% mAP@50 and 89.7% precision, connected RTSP and USB cameras, and benchmarked GPU inference on NVIDIA Jetson. He built a thread-safe Flask service with OCR-assisted active learning and a multithreaded inspection client for barcode scans, automated pass/fail checks and CSV audit logs.",
+    "stack": "Python, YOLOv8s, OpenCV, Flask, CustomTkinter, OCR, RTSP and USB cameras, NVIDIA Jetson, Linux and systemd.",
+    "links": {
+      "Experience": "#experience"
+    }
+  },
+  "chempass": {
+    "title": "ChemPass",
+    "aliases": ["chempass","chem pass","edtech","organic chemistry","startup","backend developer","employer"],
+    "summary": "Prateek joined ChemPass, a US-based organic chemistry education startup, in June 2026 as a backend developer. He owns backend architecture, database design and Python integrations.",
+    "detail": "He translates chemistry data into interactive lessons and tools. In her August 30, 2026 letter, founder and CEO Renee E. Reardon credits him with technical ownership of the platform and the ability to connect chemistry with software engineering.",
+    "stack": "Python integrations, database architecture and backend services for interactive learning.",
+    "links": {
+      "Experience": "#experience",
+      "Recommendations": "#recommendations"
+    }
+  },
+  "gssoc": {
+    "title": "GirlScript Summer of Code",
+    "aliases": ["gssoc","girlscript","girl script","open source","contributions","contributor","contributors","project administrator","pull requests","branching","releases"],
+    "summary": "As a GirlScript Summer of Code 2026 project administrator since May 2026, Prateek leads at least five contributors on Nucleus.",
+    "detail": "He triages issues, reviews pull requests and manages releases across the develop, staging and main branches. Nucleus is a gesture-controlled chemistry lab that runs in a browser.",
+    "stack": "Git and GitHub for collaboration. The platform uses React, TypeScript, Three.js, WebGL and MediaPipe.",
+    "links": {
+      "Nucleus on GitHub": "https://github.com/Amazingdude1525/Nucleus",
+      "Try Nucleus": "https://nucleus-x.vercel.app/"
+    }
+  },
+  "gdg": {
+    "title": "GDG on Campus and Vconnect",
+    "aliases": ["gdg","gdgc","vconnect","v connect","google developer groups","technical co lead","technical colead"],
+    "summary": "Prateek joined GDG on Campus at VIT Bhopal in December 2025 as an Android team member. He became technical co-lead for 2026–27.",
+    "detail": "He built Android apps and reviewed code. Anubhavi Jaiswal’s recommendation describes his work on Vconnect, a communication and data synchronization app, including mobile architecture, API integration and reliability under heavy use.",
+    "stack": "Kotlin, Jetpack Compose, Android development, API integration and code review.",
+    "links": {
+      "Experience": "#experience",
+      "Recommendations": "#recommendations"
+    }
+  },
+  "ios": {
+    "title": "iOS Club",
+    "aliases": ["ios club","ios","general secretary","swiftui","student coordinator"],
+    "summary": "Prateek joined the iOS Club at VIT Bhopal in May 2026 and serves as general secretary for 2026–27.",
+    "detail": "He coordinates club operations and technical initiatives. He previously worked as a developer and student coordinator using Flutter and SwiftUI.",
+    "stack": "Flutter and SwiftUI.",
+    "links": {
+      "Experience": "#experience"
+    }
+  },
+  "leadership": {
+    "title": "Leadership",
+    "aliases": ["leadership","leader","teamwork","management","clubs","collaboration","leading teams","mentor"],
+    "summary": "Prateek coordinates five or more contributors on Nucleus, serves as technical co-lead at GDG on Campus, and is general secretary of the iOS Club at VIT Bhopal.",
+    "detail": "He reviews code, triages issues, organizes releases and coordinates technical initiatives. Both recommendation letters discuss his collaboration with other engineers.",
+    "links": {
+      "Experience": "#experience",
+      "Recommendations": "#recommendations"
+    }
+  },
+  "projects": {
+    "title": "Selected work",
+    "aliases": ["project","projects","portfolio","built","made","showcase","demos","repositories","repos","work samples"],
+    "summary": "The portfolio features nine projects. Nucleus, IntelliMock and Contxt-X cover interactive science and AI. StockUp and BioDex focus on inventory and wildlife sightings. Muro, Cipher and HiveKey are mobile apps. Particle Universe explores creative coding.",
+    "detail": "Nucleus, IntelliMock, StockUp, BioDex and Particle Universe have web demos. Ask for a project by name to get its tools, source or available preview.",
+    "links": {
+      "Project gallery": "#projects",
+      "GitHub": "https://github.com/Amazingdude1525?tab=repositories"
+    }
+  },
+  "apps": {
+    "title": "Mobile apps",
+    "aliases": ["android","app","apps","applications","mobile","mobile development","phone","smartphone"],
+    "summary": "Muro is a native Android facts and weather app. Cipher is a Flutter QR toolkit. HiveKey is a React Native app with separate user and administrator dashboards.",
+    "detail": "The gallery has 11 app screenshots. Choose Explore screens on a mobile project to browse it in a phone frame. Prateek also contributed to Vconnect through GDG.",
+    "stack": "Kotlin and Jetpack Compose for Muro, Flutter and Dart for Cipher, and React Native, TypeScript and Expo for HiveKey.",
+    "links": {
+      "Browse apps": "#projects"
+    }
+  },
+  "nucleus": {
+    "title": "Nucleus",
+    "aliases": ["nucleus","virtual lab","virtual laboratory","periodic table","molecule","molecules","computational chemistry"],
+    "summary": "Nucleus is an interactive 3D chemistry lab in the browser. Students explore the periodic table, examine molecules and run simulations with hand gestures.",
+    "detail": "Prateek coordinates development through GirlScript Summer of Code, including issue triage, code review and releases for five or more contributors.",
+    "stack": "React, TypeScript, Three.js, WebGL and MediaPipe.",
+    "links": {
+      "Live demo": "https://nucleus-x.vercel.app/",
+      "Source": "https://github.com/Amazingdude1525/Nucleus"
+    }
+  },
+  "intellimock": {
+    "title": "IntelliMock",
+    "aliases": ["intellimock","intelli mock","mock interview","interviews","interview","interview prep"],
+    "summary": "IntelliMock lets people practice role-specific interviews and receive a downloadable feedback report.",
+    "detail": "It combines speech recognition, résumé analysis and facial-expression feedback to support interview practice.",
+    "stack": "React, TypeScript, Groq, FaceAPI.js, Node.js and PostgreSQL.",
+    "links": {
+      "Live demo": "https://intellimock-lake.vercel.app/",
+      "Source": "https://github.com/Amazingdude1525/IntelliMock"
+    }
+  },
+  "contxt": {
+    "title": "Contxt-X",
+    "aliases": ["contxt","contxt x","context x","compression","tokens","token","llm","context optimization"],
+    "summary": "Contxt-X is Prateek’s design for an adaptive language-model inference pipeline. It selects context based on how relevant it is to a query.",
+    "detail": "The design uses context compression and a dynamic token budget to balance answer quality against inference cost. It is documented as a design project.",
+    "stack": "Query-aware context compression, dynamic token budgets and relevance-based retention.",
+    "links": {
+      "Project gallery": "#projects"
+    }
+  },
+  "stockup": {
+    "title": "StockUp",
+    "aliases": ["stockup","stock up","warehouse","inventory","orders","picking"],
+    "summary": "StockUp helps warehouse teams track inventory, allocate orders and find the right row and bin for picking.",
+    "detail": "It supports multiple warehouses, real-time stock updates and indoor navigation for people picking orders.",
+    "stack": "Next.js, TypeScript and Supabase.",
+    "links": {
+      "Live demo": "https://stock-up-origin.vercel.app/",
+      "Source": "https://github.com/Amazingdude1525/StockUp"
+    }
+  },
+  "biodex": {
+    "title": "BioDex",
+    "aliases": ["biodex","bio dex","biodiversity","wildlife","geolocation"],
+    "summary": "BioDex maps wildlife sightings submitted by the community. People can share photos and explore observations in a gallery.",
+    "detail": "The app brings location data and photo submissions together to document biodiversity in urban areas.",
+    "stack": "JavaScript, browser geolocation and web APIs.",
+    "links": {
+      "Live demo": "https://biodex-gray.vercel.app/",
+      "Source": "https://github.com/Amazingdude1525/BioDex"
+    }
+  },
+  "muro": {
+    "title": "Muro",
+    "aliases": ["muro","weather","daily facts","nexus"],
+    "summary": "Muro is a native Android app for daily facts and local weather. It has a feed, a Nexus discovery screen and profile sign-in.",
+    "detail": "Prateek built the interface with Kotlin and Jetpack Compose. The portfolio includes three original screenshots showing the feed and weather widget, Nexus and sign-in.",
+    "stack": "Kotlin and Jetpack Compose on Android.",
+    "links": {
+      "Source": "https://github.com/Amazingdude1525/Muro",
+      "Project gallery": "#projects"
+    }
+  },
+  "cipher": {
+    "title": "Cipher",
+    "aliases": ["cipher","qr","scanner","qrcode","qr code","generator"],
+    "summary": "Cipher is a Flutter app for scanning and generating QR codes. It reads codes from a camera or an imported image and keeps a local scan history.",
+    "detail": "The viewer includes six original screens covering home, scanning, generation, history, event creation and settings. Generated codes can be saved or shared as PNG images.",
+    "stack": "Flutter, Dart and Hive for local storage.",
+    "links": {
+      "Source": "https://github.com/Amazingdude1525/Cipher",
+      "Project gallery": "#projects",
+      "Android APK": "https://github.com/Amazingdude1525/Cipher/blob/main/Cipher_Release.apk"
+    }
+  },
+  "hivekey": {
+    "title": "HiveKey",
+    "aliases": ["hivekey","hive key","admin dashboard","user dashboard"],
+    "summary": "HiveKey is a React Native app for Android and iOS with separate user and administrator dashboards.",
+    "detail": "The portfolio includes a phone preview of both dashboards so visitors can compare the two interfaces.",
+    "stack": "React Native, TypeScript and Expo.",
+    "links": {
+      "Source": "https://github.com/Amazingdude1525/HiveKey",
+      "Project gallery": "#projects"
+    }
+  },
+  "particle": {
+    "title": "Particle Universe",
+    "aliases": ["particle","particles","particleverse","particle verse","creative coding","particle universe"],
+    "summary": "Particle Universe is an interactive browser experiment in which mouse movements or hand gestures sculpt animated particles.",
+    "detail": "Visitors can change formations, color, motion and particle count. It combines graphics programming with hand tracking.",
+    "stack": "Three.js, WebGL and hand tracking.",
+    "links": {
+      "Live demo": "https://particle-verse-tau.vercel.app/",
+      "Source": "https://github.com/Amazingdude1525/PARTICLE.VERSE"
+    }
+  },
+  "skills": {
+    "title": "Technical skills",
+    "aliases": ["skills","skill","stack","tools","technologies","tech","frameworks","tech stack","competencies","toolkit","programming"],
+    "summary": "Prateek works across computer vision, backend systems, 3D web applications and mobile development. His tools include Python, OpenCV, YOLOv8, Flask, TypeScript, React, Three.js, Kotlin, Flutter and PostgreSQL.",
+    "detail": "His résumé also lists Git, GitHub, Linux, Firebase, Supabase, Vercel, NVIDIA Jetson, WebGL, OpenGL, SDL2, REST APIs, LLM integration and MVC/MVVM architecture.",
+    "links": {
+      "See projects": "#projects"
+    }
+  },
+  "languages": {
+    "title": "Programming languages",
+    "aliases": ["languages","programming languages","coding languages","language","c++","java","javascript","dart","sql"],
+    "summary": "His résumé lists C, C++, Python, Java, Kotlin, Dart, JavaScript, TypeScript and SQL.",
+    "detail": "Examples include Python for visual inspection and chemistry integrations, Kotlin for Muro, Dart for Cipher and TypeScript for Nucleus and StockUp.",
+    "links": {
+      "Selected work": "#projects"
+    }
+  },
+  "ai": {
+    "title": "AI and computer vision",
+    "aliases": ["ai","ml","machine learning","artificial intelligence","computer vision","opencv","vision","ai projects","deep learning"],
+    "summary": "At Tata Motors, Prateek deployed a YOLOv8s assembly inspection system with 91.3% mAP@50 and verification under 1.5 seconds. His other AI work includes IntelliMock and the Contxt-X design.",
+    "detail": "He has also used MediaPipe for gesture controls in Nucleus. His experience covers camera integration, model optimization, OCR-assisted learning and edge inference.",
+    "links": {
+      "Tata Motors": "#experience",
+      "Projects": "#projects"
+    }
+  },
+  "backend": {
+    "title": "Backend engineering",
+    "aliases": ["backend","back end","python","flask","postgresql","databases","database","rest api","apis","architecture","server","linux"],
+    "summary": "Prateek designs backend services and databases for ChemPass. At Tata Motors he built a thread-safe Flask service that connected camera-based inspection with a desktop client.",
+    "detail": "IntelliMock uses Node.js and PostgreSQL. StockUp uses Supabase to synchronize inventory across multiple warehouses.",
+    "links": {
+      "Experience": "#experience",
+      "Projects": "#projects"
+    }
+  },
+  "web": {
+    "title": "Web and 3D",
+    "aliases": ["web","web development","react","typescript","three js","threejs","webgl","frontend","front end","3d","graphics","gesture","gestures","hand tracking"],
+    "summary": "Prateek builds interactive web apps with React and TypeScript. Nucleus uses Three.js, WebGL and MediaPipe to let students manipulate molecules with hand gestures.",
+    "detail": "Particle Universe applies hand tracking to real-time 3D graphics. StockUp uses Next.js and Supabase for warehouse workflows.",
+    "links": {
+      "Try Nucleus": "https://nucleus-x.vercel.app/",
+      "Try Particle Universe": "https://particle-verse-tau.vercel.app/"
+    }
+  },
+  "android": {
+    "title": "Android and cross-platform tools",
+    "aliases": ["flutter","kotlin","jetpack compose","react native","expo","android projects","mobile apps"],
+    "summary": "Prateek used Kotlin and Jetpack Compose for Muro, Flutter and Dart for Cipher, and React Native with Expo for HiveKey.",
+    "detail": "He also built Android apps and reviewed code with GDG at VIT Bhopal, and worked with Flutter and SwiftUI through the iOS Club.",
+    "links": {
+      "Mobile projects": "#projects"
+    }
+  },
+  "awards": {
+    "title": "Honors and awards",
+    "aliases": ["awards","honors","honours","achievements","recognition","competitions","hackathons","hackathon","won","prizes"],
+    "summary": "Prateek won the VisualizeX National VFX Competition at IIT Bombay, placed second in the AI résumé screening hackathon at IIIT Lucknow and placed third in Amity University’s 48-hour game development hackathon.",
+    "detail": "The game development event was in October 2024, VisualizeX in December 2024, and the AI event in February 2025. He also qualified for InPhO.",
+    "links": {
+      "Honors": "#honors"
+    }
+  },
+  "visualizex": {
+    "title": "VisualizeX",
+    "aliases": ["vfx","visual effects","visualizex","iit bombay","design","creative work"],
+    "summary": "Prateek took first place in the VisualizeX National VFX Competition at IIT Bombay in December 2024.",
+    "detail": "His creative tools include Photoshop and Premiere Pro. He also builds interactive visual projects such as Particle Universe.",
+    "links": {
+      "Honors": "#honors",
+      "Particle Universe": "https://particle-verse-tau.vercel.app/"
+    }
+  },
+  "screening": {
+    "title": "AI screening hackathon",
+    "aliases": ["iiit lucknow","resume screening","screening hackathon"],
+    "summary": "Prateek placed second among 12 teams in the AI résumé screening hackathon at IIIT Lucknow in February 2025.",
+    "detail": "The event focused on automated résumé screening. His separate IntelliMock project uses résumé analysis for interview practice.",
+    "links": {
+      "Honors": "#honors"
+    }
+  },
+  "games": {
+    "title": "Game development hackathon",
+    "aliases": ["game development","game jam","amity","48 hour"],
+    "summary": "Prateek placed third in Amity University’s 48-hour game development hackathon in October 2024.",
+    "detail": "His technical résumé includes SDL2 and OpenGL. He has also worked on browser-based interactive graphics.",
+    "links": {
+      "Honors": "#honors"
+    }
+  },
+  "physics": {
+    "title": "Academic distinctions",
+    "aliases": ["physics","inpho","nsep","olympiad","jee"],
+    "summary": "Prateek ranked in the top 10% at his NSEP centre in 2024–25 and qualified for the Indian National Physics Olympiad in January 2025.",
+    "detail": "His résumé also records a top 2.4% result in JEE among approximately 1.4 million candidates.",
+    "links": {
+      "Honors": "#honors"
+    }
+  },
+  "recommendations": {
+    "title": "Professional recommendations",
+    "aliases": ["recommendations","recommendation","recommends","recommended","reference","references","letters","lor","endorsements","letter","reardon","jaiswal"],
+    "summary": "Renee E. Reardon, founder and CEO of ChemPass, recognized Prateek’s ownership of the platform’s software architecture. Anubhavi Jaiswal, head of GDG at VIT Bhopal, highlighted his Android engineering and teamwork on Vconnect.",
+    "detail": "The ChemPass letter is dated August 30, 2026. The GDG letter, dated May 21, 2026, recommended Prateek for an internship at Tata Motors.",
+    "links": {
+      "Recommendations": "#recommendations"
+    }
+  },
+  "fit": {
+    "title": "What Prateek brings to a team",
+    "aliases": ["hire","hiring","fit","strengths","stand out","why prateek","recruiter","good candidate","strongest","capable","speciality","specializes","specialises"],
+    "summary": "Prateek has taken computer vision software from model tuning to a commercial vehicle assembly line. He also owns backend work at ChemPass and reviews contributions to Nucleus.",
+    "detail": "For an engineering team, his work demonstrates practical experience with deployment, database design, reviewing code and coordinating releases. The two recommendations describe his technical ownership and collaboration.",
+    "links": {
+      "Experience": "#experience",
+      "Recommendations": "#recommendations"
+    }
+  },
+  "links": {
+    "title": "Professional links",
+    "aliases": ["github","linkedin","reach","contact","connect","resume","cv","source code","socials","email","availability","available"],
+    "summary": "Use Prateek’s public professional profiles to explore his work or discuss an opportunity. His current availability is best confirmed directly.",
+    "detail": "The portfolio includes project demos, public repositories, experience and recommendations.",
+    "links": {
+      "GitHub": "https://github.com/Amazingdude1525",
+      "LinkedIn": "https://www.linkedin.com/in/prateek-das-a45215252/",
+      "Contact": "#contact"
+    }
+  },
+  "site": {
+    "title": "Portfolio engineering",
+    "aliases": ["prateek verse","this website","this site","this portfolio","portfolio website","terminal","chatbot","parallax","gsap"],
+    "summary": "This portfolio uses TypeScript, Vite and GSAP, with a monochrome interface, scroll animation and mobile app previews. It is deployed on Vercel.",
+    "detail": "The terminal uses a curated professional profile. It can answer locally and can use an NVIDIA-hosted chat model through a server-side endpoint.",
+    "links": {
+      "Portfolio repository": "https://github.com/Amazingdude1525/prateek-verse"
+    }
+  }
+}
