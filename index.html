@@ -5,7 +5,10 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="description" content="Prateek Das, computer science undergraduate at VIT Bhopal. Explore his work in computer vision, software engineering, mobile apps, and creative coding.">
     <meta name="robots" content="INDEX,FOLLOW">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+    <meta property="og:title" content="Prateek Das | Software Developer">
+    <meta property="og:description" content="Explore my work in computer vision, backend engineering, mobile apps and interactive 3D. Ask my AI assistant about any project.">
+    <meta property="og:image" content="https://prateek-verse.vercel.app/portraits/prateek.webp">
     <!-- Title -->
     <title>Prateek Das | Software Developer</title>
     <!-- Favicon -->
@@ -21,6 +24,7 @@
     <!-- Main css -->
     <link rel="stylesheet" href="/shan/css/main.css">
   <link rel="stylesheet" href="/src/monochrome.css">
+  <link rel="stylesheet" href="/src/terminal.css">
 <script src="/theme-init.js"></script>
 </head>
 
@@ -215,30 +219,45 @@
               <div class="intro-portrait photo-frame"><img src="/portraits/prateek.webp" width="850" height="1207" alt="Prateek Das" fetchpriority="high"></div>
               <div class="intro-bio" data-aos="fade-up" data-aos-duration="800">
                 <h1 id="intro-name">Prateek Das</h1>
-                <p>Software developer at VIT Bhopal working in computer vision, backend engineering, mobile development, and interactive 3D.</p>
+                <p>I build computer vision systems, mobile apps and interactive 3D tools. I study computer science at VIT Bhopal.</p>
                 <a class="intro-work" href="#projects">View projects <span aria-hidden="true">↗</span></a>
               </div>
-              <section id="terminal" class="landing-terminal" aria-labelledby="terminal-title">
+              <section id="terminal" class="landing-terminal" aria-label="Prateek’s AI assistant">
+                <button id="terminal-restore" type="button" hidden><i class="ph ph-terminal-window" aria-hidden="true"></i><span>Open terminal</span><i class="ph ph-caret-up" aria-hidden="true"></i></button>
                 <div class="terminal-panel">
                   <div class="terminal-bar">
-                    <h2 id="terminal-title">Prateek’s terminal</h2>
+                    <div class="window-lights">
+                      <button type="button" id="terminal-close" aria-label="Close and clear chat" title="Close and clear chat"><span>×</span></button>
+                      <button type="button" id="terminal-minimize" aria-label="Minimize terminal" title="Minimize terminal"><span>−</span></button>
+                      <button type="button" id="terminal-zoom" aria-label="Zoom terminal" title="Zoom terminal"><span>+</span></button>
+                    </div>
+                    <h2 id="terminal-title"><i class="ph ph-terminal" aria-hidden="true"></i> Terminal</h2>
                     <div class="terminal-actions">
-                      <select id="answer-mode" aria-label="Answer source"><option value="profile">Profile</option></select>
-                      <button type="button" id="terminal-clear" aria-label="Clear chat" title="Clear chat"><i class="ph ph-trash" aria-hidden="true"></i></button>
+                      <button type="button" id="terminal-clear" aria-label="New chat" title="New chat"><i class="ph ph-note-pencil" aria-hidden="true"></i></button>
                       <button type="button" id="terminal-expand" aria-label="Expand terminal" title="Expand terminal"><i class="ph ph-arrows-out-simple" aria-hidden="true"></i></button>
                     </div>
                   </div>
                   <div class="terminal-log" role="log" aria-label="Portfolio conversation" aria-live="polite" tabindex="0">
-                    <p>Ask about Prateek’s work or type <kbd>/help</kbd> for commands.</p>
+                    <div class="terminal-intro">
+                      <strong>Hey, I’m Prateek’s AI.<span class="terminal-caret" aria-hidden="true"></span></strong>
+                      <p>What would you like to know?</p>
+                    </div>
                   </div>
                   <div class="terminal-prompts">
-                    <button type="button">Experience</button><button type="button">Apps</button><button type="button">Skills</button>
+                    <button type="button" data-question="Which projects should I look at first?">Projects</button>
+                    <button type="button" data-question="What has Prateek worked on professionally?">Experience</button>
+                    <button type="button" data-question="What technical skills does Prateek use most?">Skills</button>
                   </div>
                   <form class="terminal-input">
-                    <span aria-hidden="true">❯</span>
-                    <input aria-label="Ask a portfolio question" placeholder="Ask a question…" maxlength="450" required autocomplete="off">
-                    <button type="submit">Ask <span aria-hidden="true">↵</span></button>
+                    <i class="ph ph-caret-right" aria-hidden="true"></i>
+                    <textarea rows="1" aria-label="Ask a portfolio question" placeholder="Ask anything…" maxlength="450" autocomplete="off"></textarea>
+                    <button type="submit" aria-label="Send message" title="Send message"><i class="ph ph-arrow-up" aria-hidden="true"></i></button>
                   </form>
+                  <div class="terminal-meta">
+                    <select id="answer-mode" aria-label="Answer source"><option value="profile">Profile</option></select>
+                    <span>Shift + Enter for a new line</span>
+                    <button type="button" id="terminal-help">/help</button>
+                  </div>
                 </div>
               </section>
             </div>

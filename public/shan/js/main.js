@@ -30,13 +30,17 @@
   // 01. PreLoader Js
   document.addEventListener("DOMContentLoaded", () => {
     // Create GSAP timeline
-    const tl = gsap.timeline();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelector(".preloader").hidden = true;
+      return;
+    }
+    const tl = gsap.timeline().timeScale(3);
     const svg = document.getElementById("preloaderSvg");
     const curve = "M0 502S175 272 500 272s500 230 500 230V0H0Z";
     const flat = "M0 2S175 1 500 1s500 1 500 1V0H0Z";
     // Text animation
     tl.to(".preloader-heading .load-text, .preloader-heading .cont", {
-      delay: 1,
+      delay: 0.25,
       y: -80,
       opacity: 0,
       duration: 0.6,
