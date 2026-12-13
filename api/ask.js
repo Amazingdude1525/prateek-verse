@@ -25,7 +25,11 @@ function topicNames(ids) {
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  const key = process.env.NVIDIA_API_KEY?.trim();
+  // Allow pasted authorization headers, but never put other text in a header.
+  const configured = process.env.NVIDIA_API_KEY?.trim() || '';
+  const key = configured.match(/\bnvapi-[A-Za-z0-9._~-]+/)?.[0]
+    || (/^[A-Za-z0-9._~-]+$/.test(configured) ? configured : '');
+  if (configured && !key) console.warn('Portfolio model invalid key format');
   if (req.method === 'GET') return res.status(200).json({enabled: Boolean(key)});
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'GET, POST');
@@ -46,6 +50,7 @@ export default async function handler(req, res) {
     topics.length ? 'Current topic hints: ' + topics.join(', ') : ''
   ].filter(Boolean).join('\n');
   const model = process.env.NVIDIA_MODEL?.trim() || defaultModel;
+  let stage = 'request';
   try {
     const result = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
       method:'POST',
@@ -62,12 +67,18 @@ export default async function handler(req, res) {
     });
     if (!result.ok) {
       console.warn('Portfolio model HTTP status', result.status);
-      return res.status(503).json({error:'Model is unavailable.'});
+      return res.status(503).json({error:'Model rejected the request.'});
     }
+    stage = 'response';
     const answer = (await result.json()).choices?.[0]?.message?.content;
     if (typeof answer !== 'string' || !answer.trim()) return res.status(503).json({error:'No model response.'});
     return res.status(200).json({answer:answer.trim()});
-  } catch {
+  } catch (error) {
+    // Never log headers, questions or upstream error messages.
+    const code = error?.cause?.code;
+    const category = ['ENOTFOUND','ECONNRESET','ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT','UND_ERR_SOCKET'].includes(code)
+      ? code : error.message === 'fetch failed' ? 'transport' : 'unknown';
+    console.warn('Portfolio model failed', stage, error.name, category);
     return res.status(503).json({error:'Model is unavailable.'});
   }
 }
